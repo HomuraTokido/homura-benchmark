@@ -6,7 +6,7 @@
 
 我没准备一套题让每个模型轮流做。平时看到一个模型做成了什么，就记一笔。等下次有个差不多的活，翻出来看看它当时是怎么做成的。
 
-[任务对照表](index.html) · [原始记录](data/observations.json) · [能力推断](data/inferences.json) · [成本与 Token 效率](#成本与-token-效率)
+[在线查看任务对照表](https://homura-tokido.com/homura-benchmark/) · [原始记录](data/observations.json) · [能力推断](data/inferences.json) · [成本与 Token 效率](#成本与-token-效率)
 
 下载仓库后，双击 `index.html` 即可离线看表。展开任意一行可以看案例、条件和出处。
 
