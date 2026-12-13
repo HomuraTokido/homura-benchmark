@@ -1,0 +1,422 @@
+[
+  {
+    "id": 1,
+    "point": "完成双层 PCB 布线",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "EasyEDA Pro",
+    "evidence": "Reddit · 工程师自述 · https://www.reddit.com/r/ChatGPT/comments/1yj1z92/today_astra_63_did_my_job_i_couldnt_do/"
+  },
+  {
+    "id": 2,
+    "point": "制作第三人称射击游戏原型",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Persistent · Unreal Engine + Blender，开发者自述",
+    "evidence": "Reddit · 开发者自述 · https://www.reddit.com/r/codex/comments/1yj62c4/update_asked_astra_63_in_persistent_mode_to_make/"
+  },
+  {
+    "id": 3,
+    "point": "将足球比赛录像制作成带球员标注、配音和配乐的解说视频",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": null,
+    "evidence": "Reddit · 作品展示 · https://www.reddit.com/r/singularity/comments/1yisfnk/gpt63_astra_did_the_work_of_a_sports_analyst/"
+  },
+  {
+    "id": 4,
+    "point": "从比赛录像连贯解释足球防守战术",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "部分做到",
+    "detail": "本项目判断：成片展示了战术解说，评论对其连贯性有分歧。",
+    "conditions": null,
+    "evidence": "Reddit · 同一作品的评论区，观点有分歧 · https://www.reddit.com/r/singularity/comments/1yisfnk/gpt63_astra_did_the_work_of_a_sports_analyst/"
+  },
+  {
+    "id": 5,
+    "point": "在代码审查中找出已知缺陷",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Medium",
+    "evidence": "CodeRabbit · https://www.coderabbit.ai/ja/blog/gpt-6-3-astra-code-review"
+  },
+  {
+    "id": 6,
+    "point": "完成代码迁移并通过评测",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": null,
+    "evidence": "Vals AI · https://www.vals-ai.com/benchmarks/code-migration-v1-1"
+  },
+  {
+    "id": 7,
+    "point": "通过终端操作完成指定任务并通过评测",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Terminal-Bench 4.1 · Mini-SWE-agent",
+    "evidence": "Vals AI · https://www.vals.ai/benchmarks/terminal-bench-4-1"
+  },
+  {
+    "id": 8,
+    "point": "根据文字需求生成网站前端",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": null,
+    "evidence": "OpenAI · https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "id": 9,
+    "point": "解出研究级数学难题",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Max / Persistent",
+    "evidence": "OpenAI · https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "id": 10,
+    "point": "根据文字需求生成网站前端",
+    "period": "2026-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "1017 · Max",
+    "evidence": "WebDev Arena · https://arena.ai/leaderboard/code/webdev · 12月10日榜单"
+  },
+  {
+    "id": 11,
+    "point": "通过终端操作完成指定任务并通过评测",
+    "period": "2026-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "1017",
+    "evidence": "截至12月的 Terminal-Bench 4.1 公开结果 · https://benchlm.ai/compare/deepseek-v4-1-flash-vs-gpt-6-2-astra"
+  },
+  {
+    "id": 12,
+    "point": "解出研究级数学难题",
+    "period": "2026-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "1017",
+    "evidence": "截至12月的 FrontierMath v2 Tier 4 · https://benchlm.ai/compare/deepseek-v4-1-flash-vs-gpt-6-2-astra"
+  },
+  {
+    "id": 13,
+    "point": "在代码审查中找出已知缺陷",
+    "period": "2026-11-18",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": "找出并修复了部分预置缺陷，修复经核验。",
+    "conditions": "Codex CLI · Max",
+    "evidence": "Bug Hunt Bench · https://bughunt.productcompass.pm/data/benchmark.json"
+  },
+  {
+    "id": 14,
+    "point": "在代码审查中找出已知缺陷",
+    "period": "2026-09-15",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "找出并修复了部分预置缺陷，修复经核验。",
+    "conditions": "初版 · Claude Code · Max",
+    "evidence": "Bug Hunt Bench · https://bughunt.productcompass.pm/data/benchmark.json"
+  },
+  {
+    "id": 15,
+    "point": "在代码审查中找出已知缺陷",
+    "period": "2026-10-18",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "找出并修复了部分预置缺陷，修复经核验。",
+    "conditions": "1017 · DeepSeek Harness · Max",
+    "evidence": "Bug Hunt Bench · https://bughunt.productcompass.pm/data/benchmark.json"
+  },
+  {
+    "id": 16,
+    "point": "完成代码迁移并通过评测",
+    "period": "2026-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "初版",
+    "evidence": "Code Migration v1.1 · https://www.vals-ai.com/benchmarks/code-migration-v1-1"
+  },
+  {
+    "id": 17,
+    "point": "完成代码迁移并通过评测",
+    "period": "2026-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "1017",
+    "evidence": "Code Migration v1.1 · https://www.vals-ai.com/benchmarks/code-migration-v1-1"
+  },
+  {
+    "id": 18,
+    "point": "按自然语言需求生成通过评测的代码仓库",
+    "period": "2026-09",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "初版",
+    "evidence": "NL2Repo-Bench · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash"
+  },
+  {
+    "id": 19,
+    "point": "按自然语言需求生成通过评测的代码仓库",
+    "period": "2026-10",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "1017",
+    "evidence": "NL2Repo-Bench · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  },
+  {
+    "id": 20,
+    "point": "制作能正确打乱并求解的魔方模拟器",
+    "period": "2026-09-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "未做到",
+    "detail": "打乱时颜色错误，求解只倒放操作。",
+    "conditions": "初版",
+    "evidence": "MindStudio 转述个案 · https://www.mindstudio.ai/blog/deepseek-v4-1-flash-benchmarks"
+  },
+  {
+    "id": 21,
+    "point": "用画图工具忠实复刻参考人像",
+    "period": "2026-09-12",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "部分做到",
+    "detail": "可辨认，未还原原图层次。",
+    "conditions": "初版",
+    "evidence": "MindStudio 转述个案 · https://www.mindstudio.ai/blog/deepseek-v4-1-flash-benchmarks"
+  },
+  {
+    "id": 22,
+    "point": "完成代码迁移并通过评测",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "第三方榜单，Vals 当前主榜未列该型号",
+    "evidence": "Priors · https://www.mypriors.com/benchmarks/vals-code-migration-v1.1"
+  },
+  {
+    "id": 23,
+    "point": "通过终端操作完成指定任务并通过评测",
+    "period": "2026-11",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Max",
+    "evidence": "Terminal-Bench 4.0 · https://www.vals.ai/models/openai_gpt-6.2-astra"
+  },
+  {
+    "id": 24,
+    "point": "根据文字需求生成网站前端",
+    "period": "2026-11",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "纸灯定制交互网站",
+    "evidence": "https://openai.com/index/introducing-gpt-6-2-astra-sol/"
+  },
+  {
+    "id": 25,
+    "point": "解出研究级数学难题",
+    "period": "2026-11",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "Lean 形式证明",
+    "evidence": "FrontierMath Erdős · https://deploymentsafety.openai.com/gpt-6-2-astra-sol"
+  },
+  {
+    "id": 26,
+    "point": "在代码审查中找出已知缺陷",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "截至12月，CodeRabbit 多组件审查流程",
+    "evidence": "https://www.coderabbit.ai/blog/gpt-6-2-sol-and-astra-review"
+  },
+  {
+    "id": 27,
+    "point": "从单条提示生成可玩的浏览器 3D 游戏",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "截至12月，作品展示",
+    "evidence": "https://browsergaming.com/tech/gpt-6-2-astra"
+  },
+  {
+    "id": 28,
+    "point": "自动标注图片中目标的位置",
+    "period": "2026-11",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "UL37 目标检测",
+    "evidence": "https://www.ultralytics.com/zh/blog/gpt-6-2-sol-vs-astra-auto-annotation"
+  },
+  {
+    "id": 29,
+    "point": "从历史档案线索考证匿名画稿作者",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "个人案例，1808 年素描本",
+    "evidence": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical"
+  },
+  {
+    "id": 30,
+    "point": "对照扫描件和账目运算校正历史账簿转录",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "做到",
+    "detail": null,
+    "conditions": "个人案例，旧英镑币制",
+    "evidence": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical"
+  },
+  {
+    "id": 31,
+    "point": "识别数据中心全部楼栋并估算芯片数量",
+    "period": "2026-12",
+    "model": "GPT-6.2 Astra",
+    "outcome": "部分做到",
+    "detail": "仅识别部分楼栋，未给出芯片数量估算。",
+    "conditions": "截至12月，EcoDataCenter 1",
+    "evidence": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
+  },
+  {
+    "id": 32,
+    "point": "修复代码缺陷并通过核验",
+    "period": "2026-12-11",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": "在两个生产代码库中修复了已知缺陷，结果经隐藏答案核验。",
+    "conditions": "Codex CLI · Max",
+    "evidence": "Bug Hunt Bench · https://bughunt.productcompass.pm/data/benchmark.json"
+  },
+  {
+    "id": 33,
+    "point": "在图片中定位并标注目标",
+    "period": "2026-12",
+    "model": "GPT-6.3 Astra",
+    "outcome": "做到",
+    "detail": "在真实图像数据集上产出了可核验的目标检测框。",
+    "conditions": "Ultralytics VLM 目标检测榜，截至 12 月 13 日",
+    "evidence": "Ultralytics · https://www.ultralytics.com/benchmarks/vlm"
+  },
+  {
+    "id": 34,
+    "point": "找出代码中的已知缺陷并修复通过核验",
+    "period": "2026-11-09",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "找出并修复了生产代码库中的已知缺陷，修复结果通过隐藏答案核验。",
+    "conditions": "Claude Code · Max",
+    "evidence": "Bug Hunt Bench · https://bughunt.productcompass.pm/data/benchmark.json"
+  },
+  {
+    "id": 35,
+    "point": "完成代码迁移并通过评测",
+    "period": "2026-12",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "将已有程序改写为另一种语言，通过行为测试。",
+    "conditions": "Code Migration v1.1",
+    "evidence": "Vals AI · https://www.vals.ai/models/anthropic_claude-fable-5-2"
+  },
+  {
+    "id": 36,
+    "point": "通过终端操作完成指定任务并通过评测",
+    "period": "2026-12",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "在命令行环境中完成有自动验收条件的任务。",
+    "conditions": "Mini-SWE-agent · Terminal-Bench 4.1",
+    "evidence": "Vals AI · https://www.vals.ai/benchmarks/terminal-bench-4-1"
+  },
+  {
+    "id": 37,
+    "point": "按自然语言规格搭建网页应用并通过功能检查",
+    "period": "2026-12",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "按自然语言规格从零构建网页应用，产物通过了实际功能检查。",
+    "conditions": "OpenHands · Vibe Code Bench v1.1.1",
+    "evidence": "Vals AI · https://www.vals.ai/benchmarks/vibe-code-v1-1-1"
+  },
+  {
+    "id": 38,
+    "point": "制作可在实体电脑启动的操作系统原型",
+    "period": "2026-11-09",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "从空目录开发出能在笔记本启动的系统，包含设备驱动、持久存储和窗口界面。",
+    "conditions": "协调超过 1,000 个子智能体，持续 8 天",
+    "evidence": "https://www.anthropic.com/claude-fable-and-mythos-5-2 · Coding"
+  },
+  {
+    "id": 39,
+    "point": "在设计软件中完成四层 PCB 布线",
+    "period": "2026-11-09",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "为三款电子设备完成四层板布线、外壳建模和软件开发，实物均可工作。",
+    "conditions": "与 Diode 合作，由工程师制板和组装",
+    "evidence": "https://www.anthropic.com/claude-fable-and-mythos-5-2 · Hardware engineering"
+  },
+  {
+    "id": 40,
+    "point": "用 Lean 形式化已有数学证明",
+    "period": "2026-11-09",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "将费马大定理的已有证明完整形式化。",
+    "conditions": "约 1,000 个智能体协作 30 小时，少量人工介入",
+    "evidence": "https://www.anthropic.com/claude-fable-and-mythos-5-2 · Mathematics"
+  },
+  {
+    "id": 41,
+    "point": "解决理论物理开放问题",
+    "period": "2026-11-09",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "据发布方报告，解决了两个涉及黑洞与全息对偶的理论物理问题。",
+    "conditions": "Anthropic 官方研究报告",
+    "evidence": "https://www.anthropic.com/claude-fable-and-mythos-5-2 · Theoretical physics"
+  },
+  {
+    "id": 42,
+    "point": "调研并编制数据中心设施档案",
+    "period": "2026-12",
+    "model": "Claude Fable 5.2",
+    "outcome": "做到",
+    "detail": "核心调研达到项目要求，图像标注仍有瑕疵，文本偏长。",
+    "conditions": "Epoch AI · EcoDataCenter 1，按报告收录月份",
+    "evidence": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
+  }
+]

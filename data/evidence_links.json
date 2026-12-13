@@ -1,0 +1,440 @@
+[
+  {
+    "observation_id": 27,
+    "capability": "制作 3D 游戏原型",
+    "basis": "实绩",
+    "reason": "单条提示生成可玩的浏览器 3D 游戏。"
+  },
+  {
+    "observation_id": 2,
+    "capability": "制作 3D 游戏原型",
+    "basis": "实绩",
+    "reason": "用游戏引擎和建模软件做出第三人称游戏原型。"
+  },
+  {
+    "observation_id": 10,
+    "capability": "制作 3D 游戏原型",
+    "basis": "推断",
+    "reason": "能写网页和搭建仓库，但现有记录没有展示三维场景、相机和实时交互的整合。"
+  },
+  {
+    "observation_id": 19,
+    "capability": "制作 3D 游戏原型",
+    "basis": "推断",
+    "reason": "能写网页和搭建仓库，但现有记录没有展示三维场景、相机和实时交互的整合。"
+  },
+  {
+    "observation_id": 27,
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "basis": "推断",
+    "reason": "已有可玩的浏览器 3D 游戏。把场景改成网格并加入拾取、放置和移除方块，属于相近的交互开发。"
+  },
+  {
+    "observation_id": 2,
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "basis": "推断",
+    "reason": "已有引擎内 3D 游戏原型。用网格坐标管理方块，再接入点击拾取即可覆盖基础玩法。"
+  },
+  {
+    "observation_id": 8,
+    "capability": "按文字需求制作网页前端",
+    "basis": "实绩",
+    "reason": "根据文字要求产出前端页面。"
+  },
+  {
+    "observation_id": 10,
+    "capability": "按文字需求制作网页前端",
+    "basis": "实绩",
+    "reason": "根据文字要求产出前端页面。"
+  },
+  {
+    "observation_id": 24,
+    "capability": "按文字需求制作网页前端",
+    "basis": "实绩",
+    "reason": "根据文字要求产出前端页面。"
+  },
+  {
+    "observation_id": 20,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "尝试",
+    "reason": "初版案例中出现颜色错误，求解只回放历史操作。未据此判定不能。"
+  },
+  {
+    "observation_id": 5,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "在已有答案的代码审查或缺陷测试中找到问题。"
+  },
+  {
+    "observation_id": 13,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "在已有答案的代码审查或缺陷测试中找到问题。"
+  },
+  {
+    "observation_id": 14,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "在已有答案的代码审查或缺陷测试中找到问题。"
+  },
+  {
+    "observation_id": 15,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "在已有答案的代码审查或缺陷测试中找到问题。"
+  },
+  {
+    "observation_id": 26,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "在已有答案的代码审查或缺陷测试中找到问题。"
+  },
+  {
+    "observation_id": 13,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "在两个生产代码库的测试中修复了已知缺陷。"
+  },
+  {
+    "observation_id": 14,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "在两个生产代码库的测试中修复了已知缺陷。"
+  },
+  {
+    "observation_id": 15,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "在两个生产代码库的测试中修复了已知缺陷。"
+  },
+  {
+    "observation_id": 6,
+    "capability": "跨语言迁移程序并通过评测",
+    "basis": "实绩",
+    "reason": "Code Migration 评测有通过记录。"
+  },
+  {
+    "observation_id": 16,
+    "capability": "跨语言迁移程序并通过评测",
+    "basis": "实绩",
+    "reason": "Code Migration 评测有通过记录。"
+  },
+  {
+    "observation_id": 17,
+    "capability": "跨语言迁移程序并通过评测",
+    "basis": "实绩",
+    "reason": "Code Migration 评测有通过记录。"
+  },
+  {
+    "observation_id": 22,
+    "capability": "跨语言迁移程序并通过评测",
+    "basis": "实绩",
+    "reason": "Code Migration 评测有通过记录。"
+  },
+  {
+    "observation_id": 7,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "有 Terminal-Bench 的任务完成记录。"
+  },
+  {
+    "observation_id": 11,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "有 Terminal-Bench 的任务完成记录。"
+  },
+  {
+    "observation_id": 23,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "有 Terminal-Bench 的任务完成记录。"
+  },
+  {
+    "observation_id": 18,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "实绩",
+    "reason": "NL2Repo-Bench 有成功记录。"
+  },
+  {
+    "observation_id": 19,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "实绩",
+    "reason": "NL2Repo-Bench 有成功记录。"
+  },
+  {
+    "observation_id": 2,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "做过引擎项目、跨语言迁移和终端验收。对范围明确、有自动化检查的仓库，关键步骤都有相近实绩。"
+  },
+  {
+    "observation_id": 6,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "做过引擎项目、跨语言迁移和终端验收。对范围明确、有自动化检查的仓库，关键步骤都有相近实绩。"
+  },
+  {
+    "observation_id": 7,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "做过引擎项目、跨语言迁移和终端验收。对范围明确、有自动化检查的仓库，关键步骤都有相近实绩。"
+  },
+  {
+    "observation_id": 23,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "能从提示生成交互网站和 3D 游戏，也能在终端通过验收。给出明确需求和测试即可沿用这套流程。"
+  },
+  {
+    "observation_id": 24,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "能从提示生成交互网站和 3D 游戏，也能在终端通过验收。给出明确需求和测试即可沿用这套流程。"
+  },
+  {
+    "observation_id": 27,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "推断",
+    "reason": "能从提示生成交互网站和 3D 游戏，也能在终端通过验收。给出明确需求和测试即可沿用这套流程。"
+  },
+  {
+    "observation_id": 1,
+    "capability": "在设计软件中完成双层 PCB 布线",
+    "basis": "实绩",
+    "reason": "有使用 EasyEDA Pro 完成双层板布线的案例。"
+  },
+  {
+    "observation_id": 3,
+    "capability": "把比赛录像做成带标注和配音的解说视频",
+    "basis": "实绩",
+    "reason": "有球员标注、配音、配乐的成片。"
+  },
+  {
+    "observation_id": 4,
+    "capability": "连贯解释比赛中的防守战术",
+    "basis": "局部",
+    "reason": "做出分析，但连贯性受到质疑。"
+  },
+  {
+    "observation_id": 28,
+    "capability": "在图片中定位并标注目标",
+    "basis": "实绩",
+    "reason": "通过图像目标检测定位物体。"
+  },
+  {
+    "observation_id": 21,
+    "capability": "用画图工具忠实复刻参考人像",
+    "basis": "局部",
+    "reason": "已有可辨认的画面，未还原细节层次。"
+  },
+  {
+    "observation_id": 9,
+    "capability": "解出研究级数学难题",
+    "basis": "实绩",
+    "reason": "有困难研究题或 FrontierMath 的解题记录。"
+  },
+  {
+    "observation_id": 12,
+    "capability": "解出研究级数学难题",
+    "basis": "实绩",
+    "reason": "有困难研究题或 FrontierMath 的解题记录。"
+  },
+  {
+    "observation_id": 25,
+    "capability": "解出研究级数学难题",
+    "basis": "实绩",
+    "reason": "有困难研究题或 FrontierMath 的解题记录。"
+  },
+  {
+    "observation_id": 29,
+    "capability": "从多份史料考证作品作者",
+    "basis": "实绩",
+    "reason": "通过历史资料考证匿名素描本作者。"
+  },
+  {
+    "observation_id": 30,
+    "capability": "对照扫描件和算术关系校正账簿",
+    "basis": "实绩",
+    "reason": "以历史账簿扫描件和旧币制运算校对转录。"
+  },
+  {
+    "observation_id": 30,
+    "capability": "核对扫描表格中的金额与合计",
+    "basis": "推断",
+    "reason": "已有对照原始扫描件和币制运算校正账簿的记录，可迁移到扫描表的金额与合计核对。"
+  },
+  {
+    "observation_id": 31,
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "basis": "局部",
+    "reason": "只定位了部分楼栋，未给出芯片数量。"
+  },
+  {
+    "observation_id": 32,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "在两个生产代码库中修复了已知缺陷，结果经隐藏答案核验。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "在图片中定位并标注目标",
+    "basis": "实绩",
+    "reason": "在真实图像数据集上产出了可核验的目标检测框。"
+  },
+  {
+    "observation_id": 2,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "可把魔方状态与画面分开实现，用成熟求解器处理任意合法局面，再用随机打乱和还原测试验收。游戏原型与代码验证都有实绩，尚未见这套魔方程序的成品。"
+  },
+  {
+    "observation_id": 6,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "可把魔方状态与画面分开实现，用成熟求解器处理任意合法局面，再用随机打乱和还原测试验收。游戏原型与代码验证都有实绩，尚未见这套魔方程序的成品。"
+  },
+  {
+    "observation_id": 32,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "可把魔方状态与画面分开实现，用成熟求解器处理任意合法局面，再用随机打乱和还原测试验收。游戏原型与代码验证都有实绩，尚未见这套魔方程序的成品。"
+  },
+  {
+    "observation_id": 8,
+    "capability": "用画图工具忠实复刻参考人像",
+    "basis": "推断",
+    "reason": "能设计界面、定位视觉目标，尚缺在指定画图工具中逐笔还原人像比例、笔触和明暗层次的证据。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "用画图工具忠实复刻参考人像",
+    "basis": "推断",
+    "reason": "能设计界面、定位视觉目标，尚缺在指定画图工具中逐笔还原人像比例、笔触和明暗层次的证据。"
+  },
+  {
+    "observation_id": 9,
+    "capability": "从多份史料考证作品作者",
+    "basis": "推断",
+    "reason": "能推理和识别图像目标，尚未见跨馆藏辨认手稿、排除同名候选并确认作者的完整证据链。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "从多份史料考证作品作者",
+    "basis": "推断",
+    "reason": "能推理和识别图像目标，尚未见跨馆藏辨认手稿、排除同名候选并确认作者的完整证据链。"
+  },
+  {
+    "observation_id": 9,
+    "capability": "对照扫描件和算术关系校正账簿",
+    "basis": "推断",
+    "reason": "若账页清晰、币制和列规则已知，可逐格读数并以账目等式找错。依据为图像定位、数学及电子表格实绩。字迹难辨的旧手稿仍需人工辨读。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "对照扫描件和算术关系校正账簿",
+    "basis": "推断",
+    "reason": "若账页清晰、币制和列规则已知，可逐格读数并以账目等式找错。依据为图像定位、数学及电子表格实绩。字迹难辨的旧手稿仍需人工辨读。"
+  },
+  {
+    "observation_id": 9,
+    "capability": "核对扫描表格中的金额与合计",
+    "basis": "推断",
+    "reason": "清晰扫描件可先定位金额列，再逐项复算合计。已有表格处理和图像定位实绩，缺的是把二者用于同一张扫描表的案例。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "核对扫描表格中的金额与合计",
+    "basis": "推断",
+    "reason": "清晰扫描件可先定位金额列，再逐项复算合计。已有表格处理和图像定位实绩，缺的是把二者用于同一张扫描表的案例。"
+  },
+  {
+    "observation_id": 33,
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "basis": "推断",
+    "reason": "能定位建筑并进行估算，但完整清点还需覆盖园区的影像和用途资料。仅凭楼栋外观无法确定装机密度与芯片型号。"
+  },
+  {
+    "observation_id": 9,
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "basis": "推断",
+    "reason": "能定位建筑并进行估算，但完整清点还需覆盖园区的影像和用途资料。仅凭楼栋外观无法确定装机密度与芯片型号。"
+  },
+  {
+    "observation_id": 34,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "找出并修复了生产代码库中的已知缺陷，修复结果通过隐藏答案核验。"
+  },
+  {
+    "observation_id": 34,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "找出并修复了生产代码库中的已知缺陷，修复结果通过隐藏答案核验。"
+  },
+  {
+    "observation_id": 35,
+    "capability": "跨语言迁移程序并通过评测",
+    "basis": "实绩",
+    "reason": "将已有程序改写为另一种语言，通过行为测试。"
+  },
+  {
+    "observation_id": 36,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "在命令行环境中完成有自动验收条件的任务。"
+  },
+  {
+    "observation_id": 37,
+    "capability": "按文字需求制作网页前端",
+    "basis": "实绩",
+    "reason": "按自然语言规格从零构建网页应用，产物通过了实际功能检查。"
+  },
+  {
+    "observation_id": 37,
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "basis": "实绩",
+    "reason": "按自然语言规格从零构建网页应用，产物通过了实际功能检查。"
+  },
+  {
+    "observation_id": 38,
+    "capability": "制作可在实体电脑启动的操作系统原型",
+    "basis": "实绩",
+    "reason": "从空目录开发出能在笔记本启动的系统，包含设备驱动、持久存储和窗口界面。"
+  },
+  {
+    "observation_id": 39,
+    "capability": "在设计软件中完成四层 PCB 布线",
+    "basis": "实绩",
+    "reason": "为三款电子设备完成四层板布线、外壳建模和软件开发，实物均可工作。"
+  },
+  {
+    "observation_id": 40,
+    "capability": "用 Lean 形式化已有数学证明",
+    "basis": "实绩",
+    "reason": "将费马大定理的已有证明完整形式化。"
+  },
+  {
+    "observation_id": 41,
+    "capability": "解决理论物理开放问题",
+    "basis": "实绩",
+    "reason": "据发布方报告，解决了两个涉及黑洞与全息对偶的理论物理问题。"
+  },
+  {
+    "observation_id": 42,
+    "capability": "调研并编制数据中心设施档案",
+    "basis": "实绩",
+    "reason": "核心调研达到项目要求，图像标注仍有瑕疵，文本偏长。"
+  },
+  {
+    "observation_id": 39,
+    "capability": "在设计软件中完成双层 PCB 布线",
+    "basis": "推断",
+    "reason": "能完成多款可制造的四层板，布线经验可迁移到布局较宽松的双层板。双层板可用走线层更少，未找到同规格实绩。"
+  },
+  {
+    "observation_id": 42,
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "basis": "推断",
+    "reason": "同一园区的核心调研已达标。报告未逐项展示完整的楼栋清单与芯片数量，暂按相近实绩推断。"
+  }
+]

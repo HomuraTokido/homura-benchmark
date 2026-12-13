@@ -1,0 +1,114 @@
+[
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "judgement": "高概率能",
+    "reason": "可把魔方状态与画面分开实现，用成熟求解器处理任意合法局面，再用随机打乱和还原测试验收。游戏原型与代码验证都有实绩，尚未见这套魔方程序的成品。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "用画图工具忠实复刻参考人像",
+    "judgement": "低概率能",
+    "reason": "能设计界面、定位视觉目标，尚缺在指定画图工具中逐笔还原人像比例、笔触和明暗层次的证据。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "从多份史料考证作品作者",
+    "judgement": "低概率能",
+    "reason": "能推理和识别图像目标，尚未见跨馆藏辨认手稿、排除同名候选并确认作者的完整证据链。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "对照扫描件和算术关系校正账簿",
+    "judgement": "高概率能",
+    "reason": "若账页清晰、币制和列规则已知，可逐格读数并以账目等式找错。依据为图像定位、数学及电子表格实绩。字迹难辨的旧手稿仍需人工辨读。",
+    "source": "https://businessbench.org/models/study/astra",
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "核对扫描表格中的金额与合计",
+    "judgement": "高概率能",
+    "reason": "清晰扫描件可先定位金额列，再逐项复算合计。已有表格处理和图像定位实绩，缺的是把二者用于同一张扫描表的案例。",
+    "source": "https://businessbench.org/models/study/astra",
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "judgement": "低概率能",
+    "reason": "能定位建筑并进行估算，但完整清点还需覆盖园区的影像和用途资料。仅凭楼栋外观无法确定装机密度与芯片型号。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "制作 3D 游戏原型",
+    "judgement": "低概率能",
+    "reason": "能写网页和搭建仓库，但现有记录没有展示三维场景、相机和实时交互的整合。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "judgement": "高概率能",
+    "reason": "已有可玩的浏览器 3D 游戏。把场景改成网格并加入拾取、放置和移除方块，属于相近的交互开发。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "judgement": "高概率能",
+    "reason": "已有引擎内 3D 游戏原型。用网格坐标管理方块，再接入点击拾取即可覆盖基础玩法。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "judgement": "高概率能",
+    "reason": "能从提示生成交互网站和 3D 游戏，也能在终端通过验收。给出明确需求和测试即可沿用这套流程。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "按自然语言需求搭建可通过检查的代码仓库",
+    "judgement": "高概率能",
+    "reason": "做过引擎项目、跨语言迁移和终端验收。对范围明确、有自动化检查的仓库，关键步骤都有相近实绩。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "capability": "核对扫描表格中的金额与合计",
+    "judgement": "高概率能",
+    "reason": "已有对照原始扫描件和币制运算校正账簿的记录，可迁移到扫描表的金额与合计核对。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "capability": "在设计软件中完成双层 PCB 布线",
+    "judgement": "高概率能",
+    "reason": "能完成多款可制造的四层板，布线经验可迁移到布局较宽松的双层板。双层板可用走线层更少，未找到同规格实绩。",
+    "source": null,
+    "as_of": "2026-12-13"
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "capability": "清点数据中心楼栋并估算芯片数量",
+    "judgement": "高概率能",
+    "reason": "同一园区的核心调研已达标。报告未逐项展示完整的楼栋清单与芯片数量，暂按相近实绩推断。",
+    "source": null,
+    "as_of": "2026-12-13"
+  }
+]

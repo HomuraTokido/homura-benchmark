@@ -1,0 +1,50 @@
+[
+  {
+    "model": "GPT-6.2 Astra",
+    "capability": "原生理解视频",
+    "as_of": "2026-12-13",
+    "supported": 0,
+    "note": "模型文档的输入模态明确列为不支持。工具辅助另算。",
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "原生理解视频",
+    "as_of": "2026-12-13",
+    "supported": 1,
+    "note": "官方披露可直接结合动作和声音理解录像。",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "原生理解视频",
+    "as_of": "2026-12-13",
+    "supported": null,
+    "note": "1017 模型卡列出图文输入，未据此断定原生视频不可用。",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  },
+  {
+    "model": "GPT-6.2 Astra",
+    "capability": "原生理解音频",
+    "as_of": "2026-12-13",
+    "supported": 0,
+    "note": "模型文档的输入模态明确列为不支持。工具辅助另算。",
+    "source": "https://developers.openai.com/api/docs/models/gpt-6.2-astra"
+  },
+  {
+    "model": "GPT-6.3 Astra",
+    "capability": "原生理解音频",
+    "as_of": "2026-12-13",
+    "supported": 1,
+    "note": "官方披露可直接结合动作和声音理解录像。",
+    "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "原生理解音频",
+    "as_of": "2026-12-13",
+    "supported": null,
+    "note": "1017 模型卡列出图文输入，未据此断定原生音频不可用。",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  }
+]
