@@ -418,5 +418,145 @@
     "detail": "核心调研达到项目要求，图像标注仍有瑕疵，文本偏长。",
     "conditions": "Epoch AI · EcoDataCenter 1，按报告收录月份",
     "evidence": "https://epoch.ai/publications/how-good-are-fable-5-2-and-gpt-6-2-astra-at-real-work"
+  },
+  {
+    "id": 43,
+    "point": "通过终端操作完成指定任务并通过评测",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "Terminal-Bench 4.1：61.1；同一官方对照表 1017 为 39.2（+21.9 分）。非独立复测，未取得逐任务日志。",
+    "conditions": "1214 · Claude Code · 厂商自测",
+    "evidence": "DeepSeek 1214 官方模型卡 · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "id": 44,
+    "point": "在终端完成科学研究工作流并通过验收",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "Terminal-Bench Science 0.1：46.5；同表 1017 为 11.3（+35.2 分）。题集包含可由测试核验的科研工作流，未取得本模型逐题结果。",
+    "conditions": "1214 · Claude Code · 厂商自测 · 评测任务共 70 项",
+    "evidence": "DeepSeek 1214 官方模型卡 · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "id": 45,
+    "point": "在未提供具体缺陷位置的代码库中发现并修复缺陷",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "SWE-sweep：13.1；同表 1017 为 4.9（+8.2 分）。评测以隐藏缺陷测试和原有回归测试核验，非整仓完成率。",
+    "conditions": "1214 · Claude Code · 厂商自测",
+    "evidence": "DeepSeek 1214 官方模型卡 · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "id": 46,
+    "point": "通过图形界面完成桌面软件任务并通过评测",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "OSWorld V2.1：83.3；同表 1017 为 74.9（+8.4 分）。两者仅比较官方 82 道无需联网的子集，不是完整 OSWorld 排名。",
+    "conditions": "1214 · OSWorld V2.1 官方无网子集 · 厂商自测",
+    "evidence": "DeepSeek 1214 官方模型卡 · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "id": 47,
+    "point": "解出研究级数学难题",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "THU-ResearchMath：65.7；同表 1017 为 42.7（+23.0 分）。65 道清华大学私有研究级数学题；无公开逐题证明或评分细则可供独立核验。",
+    "conditions": "1214 · 厂商自测 · 私有题集",
+    "evidence": "DeepSeek 1214 官方模型卡 · https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "id": 48,
+    "point": "修改已有 PPT 的视觉主题并添加动画",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "官方展示替换插图并逐页加动画的前后效果；未见公开源 PPT、全部页面或独立验收。",
+    "conditions": "1214 · DSH · 厂商挑选演示",
+    "evidence": "DeepSeek 官方发布公告（示例 4） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 49,
+    "point": "按室内照片建模、渲染并制作海报",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "厂商展示 Blender 建模与渲染、Photoshop 海报成品。未公开工程文件或几何误差、专业设计验收。",
+    "conditions": "1214 · Blender + Photoshop · 厂商挑选演示",
+    "evidence": "DeepSeek 官方发布公告（示例 3） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 50,
+    "point": "建模复刻机械手解魔方的动态视频片段",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "官方展示参考视频的动态场景重建，并展示另一个 Three.js 与 GLSL 的三维对象案例。未核验视频输入方式、场景源代码、交互玩法或求解算法。",
+    "conditions": "1214 · 厂商挑选演示 · 参考素材",
+    "evidence": "DeepSeek 官方发布公告（许愿式编程） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 51,
+    "point": "制作可调速及暂停的鹈鹕骑单车网页动画",
+    "period": "2026-12-14~15",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "雷科技先生成鹈鹕图（4 分 27 秒），再要求动画；HTML 成品包含三个档位与暂停功能。4 分 27 秒仅指前一阶段，非动画总耗时。",
+    "conditions": "1214 · 最新版 DSH · 独立媒体体验 · 发布后首轮",
+    "evidence": "雷科技首发实测 · https://www.leikeji.com/article/81158"
+  },
+  {
+    "id": 52,
+    "point": "在 Keynote 中用钢笔工具绘制人物简笔画",
+    "period": "2026-12-14~15",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "部分做到",
+    "detail": "两轮各约十分钟，后续补充耳朵、肩线和领口；有可辨认画面，测试者主观认为约六成完成。未确认是否有明确参考人像及忠实度。",
+    "conditions": "1214 · DSH + Keynote · 独立媒体体验 · 用户追加时间",
+    "evidence": "雷科技首发实测 · https://www.leikeji.com/article/81158"
+  },
+  {
+    "id": 53,
+    "point": "筛选符合要求的商品并加入购物车",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "官方演示搜索商品、浏览评价、询问客服并把选定商品加入购物车；付款仍等用户确认。",
+    "conditions": "1214 · Codex · 有网站权限 · 厂商挑选演示",
+    "evidence": "DeepSeek 官方发布公告（示例 1） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 54,
+    "point": "按简历筛选岗位并填写申请信息及提交简历文件",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "官方展示注册招聘网站、筛选岗位、填写资料和提交简历文件；未取得招聘方独立收件回执。",
+    "conditions": "1214 · DSH · 用户提供简历及权限 · 厂商挑选演示",
+    "evidence": "DeepSeek 官方发布公告（示例 2） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 55,
+    "point": "解决模型训练基础设施内部评测中的工程任务",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "Internal-RSI-Infra-Bench 解决率 48.1%，1017 为 41.5%（+6.6 个百分点）；内部评测，无公开逐任务结果。",
+    "conditions": "1214 · 厂商内部评测 · 框架及判据细节未披露",
+    "evidence": "DeepSeek 官方公告（内部评测图） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 56,
+    "point": "编写昇腾 950DT 算子并通过内部评测",
+    "period": "2026-12-14",
+    "model": "DeepSeek V4.1 Flash",
+    "outcome": "做到",
+    "detail": "Internal-Ascend-Kernel-Bench 解决率 65.3%，1017 为 50.0%（+15.3 个百分点）；官方图示算子效率相对 1017 为 3.57 倍，非模型整体推理提速。",
+    "conditions": "1214 · 昇腾 950DT · 厂商内部评测 · 聚合结果",
+    "evidence": "DeepSeek 官方公告（内部评测图） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
   }
 ]

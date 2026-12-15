@@ -436,5 +436,185 @@
     "capability": "清点数据中心楼栋并估算芯片数量",
     "basis": "推断",
     "reason": "同一园区的核心调研已达标。报告未逐项展示完整的楼栋清单与芯片数量，暂按相近实绩推断。"
+  },
+  {
+    "observation_id": 43,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "官方评测报告有通过记录；按本项目的存在性规则记能，不把 61.1 当作任意终端任务的成功概率。"
+  },
+  {
+    "observation_id": 44,
+    "capability": "在终端完成科学研究工作流并通过验收",
+    "basis": "实绩",
+    "reason": "有可验收的科学工作流通过记录；不指定未经披露的具体学科题目。"
+  },
+  {
+    "observation_id": 44,
+    "capability": "在终端执行任务并通过验收",
+    "basis": "实绩",
+    "reason": "该科学评测通过终端执行并由任务测试验收。"
+  },
+  {
+    "observation_id": 45,
+    "capability": "找出代码中的已知缺陷",
+    "basis": "实绩",
+    "reason": "SWE-sweep 要求自行定位并修复预置缺陷，有非零通过记录。"
+  },
+  {
+    "observation_id": 45,
+    "capability": "修复代码缺陷并通过核验",
+    "basis": "实绩",
+    "reason": "该评测对修复运行隐藏测试及原始测试套件；不代表所有缺陷均已修复。"
+  },
+  {
+    "observation_id": 46,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "实绩",
+    "reason": "官方报告有桌面操作任务通过记录，具体成功题目未披露；1017 同表已有非零成绩，不能称为能力首次出现。"
+  },
+  {
+    "observation_id": 47,
+    "capability": "解出研究级数学难题",
+    "basis": "实绩",
+    "reason": "沿用仓库对厂商研究级数学评测的处理：记录厂商报告的解题实绩；不能据此声称解决某个开放问题或给出已核验的 Lean 证明。"
+  },
+  {
+    "observation_id": 48,
+    "capability": "修改已有 PPT 的视觉主题并添加动画",
+    "basis": "实绩",
+    "reason": "展示了既有演示文稿视觉和动画的修改结果；不推断专业质量。"
+  },
+  {
+    "observation_id": 48,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "实绩",
+    "reason": "官方展示以桌面代理进行演示文稿编辑。"
+  },
+  {
+    "observation_id": 49,
+    "capability": "按室内照片建模、渲染并制作海报",
+    "basis": "实绩",
+    "reason": "官方展示覆盖建模、渲染和海报制作三步。"
+  },
+  {
+    "observation_id": 49,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "实绩",
+    "reason": "在具备相应软件和代理工具的环境下展示跨软件产出；操作细节未完全公开。"
+  },
+  {
+    "observation_id": 50,
+    "capability": "按参考素材制作三维动态场景",
+    "basis": "实绩",
+    "reason": "官方展示了三维动态场景；不要求基础游戏玩法或合法魔方状态。"
+  },
+  {
+    "observation_id": 50,
+    "capability": "制作 3D 游戏原型",
+    "basis": "推断",
+    "reason": "三维建模和动态场景是游戏的一部分，但未展示相机、角色操作和玩法的整合。保留原低概率能判断。"
+  },
+  {
+    "observation_id": 50,
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "basis": "推断",
+    "reason": "三维场景提供相近基础；未验证体素网格、拾取和放置移除交互。"
+  },
+  {
+    "observation_id": 50,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "机械手解魔方动画不等于正确的魔方状态机、打乱或求解器。"
+  },
+  {
+    "observation_id": 51,
+    "capability": "制作带交互控制项的网页动画",
+    "basis": "实绩",
+    "reason": "独立测试报告交付可运行的 HTML 动画与控制项。"
+  },
+  {
+    "observation_id": 51,
+    "capability": "按文字需求制作网页前端",
+    "basis": "实绩",
+    "reason": "文字要求生成带交互控件的网页作品，符合现有可展示前端范围。"
+  },
+  {
+    "observation_id": 51,
+    "capability": "制作 3D 游戏原型",
+    "basis": "推断",
+    "reason": "网页交互控件有新案例；未展示 3D 游戏玩法。"
+  },
+  {
+    "observation_id": 51,
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "basis": "推断",
+    "reason": "网页交互有相近实绩，但未验证三维拾取与方块状态管理。"
+  },
+  {
+    "observation_id": 52,
+    "capability": "在桌面软件中按要求绘制人物简笔画",
+    "basis": "局部",
+    "reason": "报告展示具体人物绘图产出，但尚未达到完整度要求。"
+  },
+  {
+    "observation_id": 52,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "局部",
+    "reason": "可使用钢笔工具进行多步图形编辑，但本次完整绘制任务没有充分完成。"
+  },
+  {
+    "observation_id": 52,
+    "capability": "用画图工具忠实复刻参考人像",
+    "basis": "推断",
+    "reason": "可操作绘图工具不等同于忠实复刻指定参考人像；保留初版已有局部实绩，不以此宣称新版达标。"
+  },
+  {
+    "observation_id": 53,
+    "capability": "按要求筛选商品并加入购物车",
+    "basis": "实绩",
+    "reason": "只登记筛选与加购，未把等待确认当成支付成功。"
+  },
+  {
+    "observation_id": 53,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "实绩",
+    "reason": "官方展示多步网站界面操作；未证明通用网页任务可靠性。"
+  },
+  {
+    "observation_id": 54,
+    "capability": "按简历和要求筛选岗位并提交申请材料",
+    "basis": "实绩",
+    "reason": "按官方展示的材料提交步骤记录，范围不含收件确认或录用。"
+  },
+  {
+    "observation_id": 54,
+    "capability": "通过桌面图形界面完成指定软件任务",
+    "basis": "实绩",
+    "reason": "官方演示涉及多步网站交互。"
+  },
+  {
+    "observation_id": 55,
+    "capability": "解决模型训练基础设施工程任务并通过验收",
+    "basis": "实绩",
+    "reason": "按厂商报告记录非零任务解决率；不将其解释为模型已闭环自主训练。"
+  },
+  {
+    "observation_id": 56,
+    "capability": "编写昇腾 950DT 算子并通过评测",
+    "basis": "实绩",
+    "reason": "厂商报告算子任务解决率与效率；暂无代码、逐任务指标及独立复测。"
+  },
+  {
+    "observation_id": 45,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "经测试的代码修复是实现并检验状态机的相近能力，不能证明正确的魔方模拟器。"
+  },
+  {
+    "observation_id": 51,
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "basis": "推断",
+    "reason": "网页控件提供界面交互的相近实绩，不证明合法打乱或求解。"
   }
 ]

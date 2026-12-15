@@ -46,5 +46,21 @@
     "supported": null,
     "note": "1017 模型卡列出图文输入，未据此断定原生音频不可用。",
     "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "原生理解视频",
+    "as_of": "2026-12-15",
+    "supported": null,
+    "note": "1214 模型卡列图文输入；参考视频的建模演示未披露原生输入还是抽帧工具。 暂记未知。",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "原生理解音频",
+    "as_of": "2026-12-15",
+    "supported": null,
+    "note": "1214 模型卡列图文输入；未见直接处理音频的证据；外部语音服务不等于原生音频输入。 暂记未知。",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
   }
 ]

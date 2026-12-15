@@ -110,5 +110,21 @@
     "reason": "同一园区的核心调研已达标。报告未逐项展示完整的楼栋清单与芯片数量，暂按相近实绩推断。",
     "source": null,
     "as_of": "2026-12-13"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "制作一个可放置和移除方块的体素游戏原型",
+    "judgement": "低概率能",
+    "reason": "1214 的三维动态场景（#50）和 HTML 控件（#51）已有实例；仍缺网格状态、三维拾取、放置与移除方块的整合实绩。未把三维动画当作体素游戏。",
+    "source": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "as_of": "2026-12-15"
+  },
+  {
+    "model": "DeepSeek V4.1 Flash",
+    "capability": "制作可正确打乱并求解的魔方模拟器",
+    "judgement": "低概率能",
+    "reason": "初版 #20 的失败仍有效；1214 的 #50 仅证明机械手解魔方的动态场景，#45 的代码验证和 #51 的交互能力是迁移依据。独立合法状态与求解器仍缺实绩。",
+    "source": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+    "as_of": "2026-12-15"
   }
 ]
