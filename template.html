@@ -20,6 +20,8 @@ summary::-webkit-details-marker{display:none}
 .head,th{background:#202a34;color:white}
 .head{position:sticky;top:0;z-index:1;font-weight:600}
 .head span,summary span{padding:14px 10px;overflow-wrap:anywhere}
+.version{display:inline-block;vertical-align:super;font-weight:600;font-size:11px;line-height:1.4;font-variant-numeric:tabular-nums;white-space:nowrap;padding:1px 5px;border-radius:4px;background:#e6e9ed;color:#43505f}
+.head .version{background:#aff0db;color:#123f38}
 summary span:first-child{display:flex;gap:10px;font-weight:550}
 summary span:first-child:before{content:'+';font-family:monospace}
 details[open] summary span:first-child:before{content:'−'}
@@ -44,6 +46,9 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
  main{padding:22px 10px}
  .head,summary{font-size:12px}
  .head span,summary span{padding:11px 3px}
+ .head span{font-size:clamp(10px,2.8vw,12px);letter-spacing:-.25px;padding:11px 1px}
+ .version{font-size:10px;padding:0 4px}
+ .head .version{display:block;width:fit-content;margin-top:3px}
  .info{padding:0 10px 12px}
  summary span:first-child{gap:3px}
 }
@@ -55,7 +60,7 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
 <b>完全不严谨，极度主观，纯属娱乐</b></header>
 <p>这件事能交给谁？点开任务，看看模型做成过什么，当时用了哪些工具。</p>
 <p>「能」表示有成功案例。「高概率能」表示关键步骤已有相近实绩。「低概率能」表示还缺关键证据，成败难说。「未知」留给尚无判断的格子。</p>
-<small>出处只说明参考了什么，判断由本项目给出。DeepSeek 初版和 1017 版合列，具体版本见案例。</small>
+<small>出处只说明参考了什么，判断由本项目给出。DeepSeek 各版本合列，表头角标是最新收录版。格内有灰色角标时，该项实绩只见于旧版，标出其中最新的一版。</small>
 <nav><a href="#matrix">任务对照</a><a href="#cost">API 试算</a><a href="README.md">说明与实测成本</a></nav>
 <section>@@opinions@@</section>
 <button id="expand">展开全部依据</button>
@@ -72,7 +77,7 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
 <thead><tr><th>模型</th><th>计费档</th><th>未缓存输入</th><th>缓存读取</th><th>输出</th><th>本次费用</th></tr></thead>
 <tbody>@@prices@@</tbody></table></div>
 <p id="msg" aria-live="polite"></p>
-<p>Astra 输入超过 272,000 tokens 时整笔请求切换为长上下文价。DeepSeek 1017 高峰为北京时间周一至周五 09:00–12:00 和 14:00–18:00，中国法定节假日除外。美元与人民币分别报价。</p>
+<p>Astra 输入超过 272,000 tokens 时整笔请求切换为长上下文价。DeepSeek 试算沿用 1017 版的报价快照，高峰为北京时间周一至周五 09:00–12:00 和 14:00–18:00，中国法定节假日除外。美元与人民币分别报价。</p>
 <small>不含单独的缓存写入、工具费、加速或批量折扣。未检查请求上限。</small></section>
 <footer>原始案例有官方演示、独立评测和社区自述。时期可能是资料收录时间，模型表现未由本项目逐一复测。</footer>
 </main>

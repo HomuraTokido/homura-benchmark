@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 TABLES = ("capabilities", "observations", "evidence_links", "input_specs",
           "inferences", "api_prices", "opinions")
+DEEPSEEK = "DeepSeek V4.1 Flash"
 
 
 def load(db):
@@ -73,8 +74,25 @@ def render(db):
                       f'<td>{escape(r["tier"])}</td>'
                       + "".join(f"<td>{unit}{v:g}</td>" for v in rates) + "<td>—</td></tr>")
 
+    # DeepSeek observations start with a release label, followed by optional tool details.
+    versions = {r["id"]: r["conditions"].split(" · ", 1)[0] for r in cases.values()
+                if r["model"] == DEEPSEEK and re.match(r"^(初版|[0-9]{4})(?: · |$)", r["conditions"] or "")}
+    # Use first appearance so adding a later retest of an old release won't move the badge back.
+    first_seen = {}
+    for ref, version in versions.items():
+        date = cases[ref]["period"] or ""
+        first_seen[version] = min(first_seen.get(version, date), date)
+    latest = max(first_seen, key=first_seen.get, default=None)
+
+    def badge(version, label):
+        return f' <sup class="version" title="{label} {version}">{version}</sup>'
+
+    def heading(model):
+        tag = badge(latest, "最新收录版本") if model == DEEPSEEK and latest else ""
+        return f"<span>{escape(model)}{tag}</span>"
+
     matrix = ['<div class="head"><span>任务与能力</span>'
-              + "".join(f"<span>{escape(m)}</span>" for m in models) + "</div>"]
+              + "".join(heading(m) for m in models) + "</div>"]
     for domain, in query("SELECT domain FROM capabilities GROUP BY domain ORDER BY min(rowid)"):
         matrix.append(f"<h2>{escape(domain)}</h2>")
         for task, scope in query("SELECT name,scope FROM capabilities WHERE domain=? ORDER BY rowid", domain):
@@ -83,9 +101,16 @@ def render(db):
             for a in answers:
                 answer = a["answer"]
                 style = "muted" if answer == "未知" else "strong" if answer == "能" else ""
-                cells.append(f'<span class="{style}">{escape(answer)}</span>')
                 evidence = query("SELECT * FROM evidence WHERE model=? AND capability=? ORDER BY id",
                                  a["model"], task)
+                tag = ""
+                if a["model"] == DEEPSEEK and answer in ("能", "做成过一部分"):
+                    basis = "实绩" if answer == "能" else "局部"
+                    releases = {versions[e["id"]] for e in evidence
+                                if e["basis"] == basis and e["id"] in versions}
+                    if releases and latest not in releases:
+                        tag = badge(max(releases, key=first_seen.get), "该结果最近有记录的版本")
+                cells.append(f'<span class="{style}">{escape(answer)}{tag}</span>')
                 if not (evidence or a["note"] or a["source"]):
                     continue
                 notes.append(f'<article><b>{escape(a["model"])} · {escape(answer)}</b>')
