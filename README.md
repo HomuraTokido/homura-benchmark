@@ -111,7 +111,7 @@
 
 ### 成本口径
 
-[当前官方报价](https://api-docs.deepseek.com/quick_start/pricing/) 每百万 tokens 的美元高峰价：未命中输入 $0.30、缓存命中 $0.006、输出 $1.20；空闲价减半。官方称并行工具调用减少等待，输出总长度与旧版接近，未公布可直接复算的通用加速倍率。不要将上文 1017 的 Business Bench/Vals 历史成本表乘以新官方通过率。本次保留 `api_prices.json` 历史快照：当前构建器按全表最新日期筛选报价，只追加一家会使其他模型的价格行消失；价格未变，故不改价格表及构建器。
+[当前官方报价](https://api-docs.deepseek.com/quick_start/pricing/) 每百万 tokens 的美元高峰价：未命中输入 $0.30、缓存命中 $0.006、输出 $1.20；空闲价减半。官方称并行工具调用减少等待，输出总长度与旧版接近，未公布可直接复算的通用加速倍率。不要将上文 1017 的 Business Bench/Vals 历史成本表乘以新官方通过率。原构建器按全表最新日期筛选报价，单独更新一家会使其他模型的价格行消失。现已修复：保留 2026-12-13 的 1017 历史快照，追加 2026-12-14 的 1214 四档官方报价（[美元](https://api-docs.deepseek.com/quick_start/pricing/) 与 [人民币](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 各含高峰和空闲）。[官方更新日志](https://api-docs.deepseek.com/zh-cn/updates/) 确认调用名及价格不变。
 
 ## 数据与构建
 
@@ -122,6 +122,14 @@ python3 build.py
 ```
 
 会在仓库根目录生成或覆盖 `index.html` 和 `benchmark.sqlite3`。网页随仓库提供，SQLite 文件可以随时重建。修改数据请编辑 JSON。
+
+API 报价按 `(model, currency, tier)` 分组，网页展示每组最新的 `as_of` 记录及其日期；SQLite 保留全部历史。某一模型、币种或档位更新时，追加该组的新日期记录即可，不必复制其他模型或未变化的档位。若某档位正式停用或改名，须另行处理其停用状态；当前数据格式没有停用字段。
+
+报价回归测试（无需额外依赖）：
+
+```sh
+python3 -m unittest discover -s tests -v
+```
 
 | 文件 | 用途 |
 |---|---|

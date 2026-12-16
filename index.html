@@ -110,25 +110,25 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
 <details><summary><span>原生理解音频</span><span class="muted">未知</span><span class="muted">未知</span><span class="">原生不支持</span><span class="">原生支持</span></summary><div class="info"><p>直接处理音频。不把外部抽帧、转录或成片制作当作原生支持。</p><article><b>DeepSeek V4.1 Flash · 未知</b><p>1214 模型卡列图文输入；未见直接处理音频的证据；外部语音服务不等于原生音频输入。 暂记未知。 <a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214" rel="noreferrer">查看来源 ↗</a></p></article><article><b>GPT-6.2 Astra · 原生不支持</b><p>模型文档的输入模态明确列为不支持。工具辅助另算。 <a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra" rel="noreferrer">查看来源 ↗</a></p></article><article><b>GPT-6.3 Astra · 原生支持</b><p>官方披露可直接结合动作和声音理解录像。 <a href="https://openai.com/index/introducing-gpt-6-3-astra/" rel="noreferrer">查看来源 ↗</a></p></article></div></details></section>
 <section id="cost">
 <h2>API 成本试算</h2>
-<p>2026-12-13 · 每百万 tokens 的标准费率。末列按下方用量计算单次费用。相同任务在不同模型上的用量可能差很多。</p>
+<p>最近报价日期：2026-12-14。各档报价日期见表；价格按每百万 tokens 计。末列按下方用量计算单次费用。相同任务在不同模型上的用量可能差很多。</p>
 <div class="fields">
 <label>未缓存输入<input type="number" min="0" id="unc" value="100000"></label>
 <label>缓存命中输入<input type="number" min="0" id="hit" value="0"></label>
 <label>计费输出（含推理）<input type="number" min="0" id="gen" value="10000"></label>
 </div>
 <div class="scroll"><table>
-<thead><tr><th>模型</th><th>计费档</th><th>未缓存输入</th><th>缓存读取</th><th>输出</th><th>本次费用</th></tr></thead>
-<tbody><tr data-rates="8.0,0.2,40.0" data-lo="0" data-hi="" data-unit="$"><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2</a></td><td>标准</td><td>$8</td><td>$0.2</td><td>$40</td><td>—</td></tr>
-<tr data-rates="0.15,0.003,0.6" data-lo="0" data-hi="" data-unit="$"><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td>空闲</td><td>$0.15</td><td>$0.003</td><td>$0.6</td><td>—</td></tr>
-<tr data-rates="0.3,0.006,1.2" data-lo="0" data-hi="" data-unit="$"><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td>高峰</td><td>$0.3</td><td>$0.006</td><td>$1.2</td><td>—</td></tr>
-<tr data-rates="1.0,0.02,4.0" data-lo="0" data-hi="" data-unit="¥"><td><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td>空闲</td><td>¥1</td><td>¥0.02</td><td>¥4</td><td>—</td></tr>
-<tr data-rates="2.0,0.04,8.0" data-lo="0" data-hi="" data-unit="¥"><td><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td>高峰</td><td>¥2</td><td>¥0.04</td><td>¥8</td><td>—</td></tr>
-<tr data-rates="8.0,0.4,40.0" data-lo="0" data-hi="272000" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a></td><td>标准</td><td>$8</td><td>$0.4</td><td>$40</td><td>—</td></tr>
-<tr data-rates="16.0,0.8,60.0" data-lo="272001" data-hi="" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a></td><td>长上下文</td><td>$16</td><td>$0.8</td><td>$60</td><td>—</td></tr>
-<tr data-rates="8.0,0.4,40.0" data-lo="0" data-hi="272000" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a></td><td>标准</td><td>$8</td><td>$0.4</td><td>$40</td><td>—</td></tr>
-<tr data-rates="16.0,0.8,60.0" data-lo="272001" data-hi="" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a></td><td>长上下文</td><td>$16</td><td>$0.8</td><td>$60</td><td>—</td></tr></tbody></table></div>
+<thead><tr><th>模型</th><th>计费档</th><th>报价日期</th><th>未缓存输入</th><th>缓存读取</th><th>输出</th><th>本次费用</th></tr></thead>
+<tbody><tr data-rates="8.0,0.2,40.0" data-lo="0" data-hi="" data-unit="$"><td><a href="https://platform.claude.com/docs/en/about-claude/pricing">Claude Fable 5.2</a></td><td title="Anthropic 直连默认全球标准费率。">标准</td><td>2026-12-13</td><td>$8</td><td>$0.2</td><td>$40</td><td>—</td></tr>
+<tr data-rates="0.15,0.003,0.6" data-lo="0" data-hi="" data-unit="$"><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td title="1214 版（2026-12-14 官方更新，调用名及价格不变）。北京时间周一至周五 09:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。其他时段为空闲。">空闲</td><td>2026-12-14</td><td>$0.15</td><td>$0.003</td><td>$0.6</td><td>—</td></tr>
+<tr data-rates="0.3,0.006,1.2" data-lo="0" data-hi="" data-unit="$"><td><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td title="1214 版（2026-12-14 官方更新，调用名及价格不变）。北京时间周一至周五 09:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。其他时段为空闲。">高峰</td><td>2026-12-14</td><td>$0.3</td><td>$0.006</td><td>$1.2</td><td>—</td></tr>
+<tr data-rates="1.0,0.02,4.0" data-lo="0" data-hi="" data-unit="¥"><td><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td title="1214 版（2026-12-14 官方更新，调用名及价格不变）。北京时间周一至周五 09:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。其他时段为空闲。">空闲</td><td>2026-12-14</td><td>¥1</td><td>¥0.02</td><td>¥4</td><td>—</td></tr>
+<tr data-rates="2.0,0.04,8.0" data-lo="0" data-hi="" data-unit="¥"><td><a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing/">DeepSeek V4.1 Flash</a></td><td title="1214 版（2026-12-14 官方更新，调用名及价格不变）。北京时间周一至周五 09:00–12:00、14:00–18:00 为高峰，中国法定节假日除外。其他时段为空闲。">高峰</td><td>2026-12-14</td><td>¥2</td><td>¥0.04</td><td>¥8</td><td>—</td></tr>
+<tr data-rates="8.0,0.4,40.0" data-lo="0" data-hi="272000" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a></td><td title="Standard。输入超过 272,000 tokens 时，整次请求切换到长上下文价。">标准</td><td>2026-12-13</td><td>$8</td><td>$0.4</td><td>$40</td><td>—</td></tr>
+<tr data-rates="16.0,0.8,60.0" data-lo="272001" data-hi="" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.2-astra">GPT-6.2 Astra</a></td><td title="Standard。输入超过 272,000 tokens 时，整次请求切换到长上下文价。">长上下文</td><td>2026-12-13</td><td>$16</td><td>$0.8</td><td>$60</td><td>—</td></tr>
+<tr data-rates="8.0,0.4,40.0" data-lo="0" data-hi="272000" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a></td><td title="Standard。输入超过 272,000 tokens 时，整次请求切换到长上下文价。">标准</td><td>2026-12-13</td><td>$8</td><td>$0.4</td><td>$40</td><td>—</td></tr>
+<tr data-rates="16.0,0.8,60.0" data-lo="272001" data-hi="" data-unit="$"><td><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra</a></td><td title="Standard。输入超过 272,000 tokens 时，整次请求切换到长上下文价。">长上下文</td><td>2026-12-13</td><td>$16</td><td>$0.8</td><td>$60</td><td>—</td></tr></tbody></table></div>
 <p id="msg" aria-live="polite"></p>
-<p>Astra 输入超过 272,000 tokens 时整笔请求切换为长上下文价。DeepSeek 试算沿用 1017 版的报价快照，高峰为北京时间周一至周五 09:00–12:00 和 14:00–18:00，中国法定节假日除外。美元与人民币分别报价。</p>
+<p>Astra 输入超过 272,000 tokens 时整笔请求切换为长上下文价。DeepSeek 高峰为北京时间周一至周五 09:00–12:00 和 14:00–18:00，中国法定节假日除外。美元与人民币分别报价。</p>
 <small>不含单独的缓存写入、工具费、加速或批量折扣。未检查请求上限。</small></section>
 <footer>原始案例有官方演示、独立评测和社区自述。时期可能是资料收录时间，模型表现未由本项目逐一复测。</footer>
 </main>

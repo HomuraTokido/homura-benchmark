@@ -63,7 +63,15 @@ def render(db):
                         f'<p>{escape(row["comment"])}</p>{"".join(case(r[0]) for r in refs)}</article>')
 
     prices = []
-    for r in query("SELECT * FROM api_prices WHERE as_of=(SELECT max(as_of) FROM api_prices) ORDER BY model,rowid"):
+    # Each model, currency and billing tier has an independent quote history.
+    for r in query("""
+        SELECT a.* FROM api_prices a
+        WHERE a.as_of = (
+            SELECT max(b.as_of) FROM api_prices b
+            WHERE b.model=a.model AND b.currency=a.currency AND b.tier=a.tier
+        )
+        ORDER BY a.model,a.rowid
+    """):
         unit = {"USD": "$", "CNY": "¥"}[r["currency"]]
         rates = [r[k + "_per_million"] for k in ("input", "cached", "output")]
         if not r["source"].startswith("https://"):
@@ -71,7 +79,8 @@ def render(db):
         prices.append(f'<tr data-rates="{",".join(map(str, rates))}" data-lo="{r["min_input"]}" '
                       f'data-hi="{r["max_input"] or ""}" data-unit="{unit}">'
                       f'<td><a href="{escape(r["source"])}">{escape(r["model"])}</a></td>'
-                      f'<td>{escape(r["tier"])}</td>'
+                      f'<td title="{escape(r["conditions"])}">{escape(r["tier"])}</td>'
+                      f'<td>{escape(r["as_of"])}</td>'
                       + "".join(f"<td>{unit}{v:g}</td>" for v in rates) + "<td>—</td></tr>")
 
     # DeepSeek observations start with a release label, followed by optional tool details.
