@@ -155,4 +155,4 @@ WHERE task = '制作一个可放置和移除方块的体素游戏原型';
 
 ## 许可
 
-本项目采用 [MIT 许可证](LICENSE)。欢迎使用、修改和商用，转载时请顺手注明出处 Homura Benchmark。
+本项目采用 [MITNC-1.0 许可证](LICENSE)。在许可范围内欢迎使用、修改和商用，转载时请顺手注明出处 Homura Benchmark。
