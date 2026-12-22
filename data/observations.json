@@ -558,5 +558,25 @@
     "detail": "Internal-Ascend-Kernel-Bench 解决率 65.3%，1017 为 50.0%（+15.3 个百分点）；官方图示算子效率相对 1017 为 3.57 倍，非模型整体推理提速。",
     "conditions": "1214 · 昇腾 950DT · 厂商内部评测 · 聚合结果",
     "evidence": "DeepSeek 官方公告（内部评测图） · https://api-docs.deepseek.com/zh-cn/news/news261214/"
+  },
+  {
+    "id": 57,
+    "point": "证明黎曼猜想",
+    "period": "2026-11",
+    "model": "Claude（内部研究版）",
+    "outcome": "做到",
+    "detail": "与 Anthropic 数学家 Levent Alpöge 合作，给出经典与广义黎曼猜想的证明；约 1700 万行 Lean 形式化代码，11 月 25 日另有 30 万行精简版；Lean FRO 与 Mathlib 社区次日宣布核验通过；截至 12 月无同行评审的人类可读全文。",
+    "conditions": "Anthropic · Levent Alpöge 合作 · Claude 内部研究版 · Lean 形式化",
+    "evidence": "Wikipedia · Alpöge's proof of the Riemann hypothesis · https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis"
+  },
+  {
+    "id": 58,
+    "point": "证明黎曼猜想",
+    "period": "2026-12",
+    "model": "OpenAI 内部模型",
+    "outcome": "做到",
+    "detail": "OpenAI 公开 12 篇数学手稿，含扩展黎曼猜想（Dedekind ζ 函数，经典黎曼猜想为有理数域特例）的 145 页手稿与 Lean 形式化证明（1,083 个文件、约 20 万行）；滑铁卢大学 Michael Rubinstein 的独立检查全部通过。",
+    "conditions": "OpenAI 未公开命名的内部模型 · 2026-12-12 公开 · Lean 形式化",
+    "evidence": "Michael Rubinstein · OpenAI's proof of the Extended Riemann Hypothesis · https://www.math.uwaterloo.ca/~mrubinst/openai_erh"
   }
 ]

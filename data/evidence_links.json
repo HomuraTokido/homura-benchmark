@@ -616,5 +616,17 @@
     "capability": "制作可正确打乱并求解的魔方模拟器",
     "basis": "推断",
     "reason": "网页控件提供界面交互的相近实绩，不证明合法打乱或求解。"
+  },
+  {
+    "observation_id": 57,
+    "capability": "证明黎曼猜想",
+    "basis": "实绩",
+    "reason": "Anthropic 数学家 Levent Alpöge 与内部研究版 Claude 公布黎曼与广义黎曼猜想的 Lean 证明，Lean FRO 与 Mathlib 社区宣布核验通过。"
+  },
+  {
+    "observation_id": 58,
+    "capability": "证明黎曼猜想",
+    "basis": "实绩",
+    "reason": "OpenAI 公开扩展黎曼猜想的 145 页手稿与 Lean 证明，独立证明检查全部通过。"
   }
 ]
