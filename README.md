@@ -113,8 +113,15 @@
 
 [当前官方报价](https://api-docs.deepseek.com/quick_start/pricing/) 每百万 tokens 的美元高峰价：未命中输入 $0.30、缓存命中 $0.006、输出 $1.20；空闲价减半。官方称并行工具调用减少等待，输出总长度与旧版接近，未公布可直接复算的通用加速倍率。不要将上文 1017 的 Business Bench/Vals 历史成本表乘以新官方通过率。原构建器按全表最新日期筛选报价，单独更新一家会使其他模型的价格行消失。现已修复：保留 2026-12-13 的 1017 历史快照，追加 2026-12-14 的 1214 四档官方报价（[美元](https://api-docs.deepseek.com/quick_start/pricing/) 与 [人民币](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/) 各含高峰和空闲）。[官方更新日志](https://api-docs.deepseek.com/zh-cn/updates/) 确认调用名及价格不变。
 
+## 挨骂次数
+
+统计每个模型被我骂“傻逼”的次数。次数越少，模型越聪明。一次都没被我骂过，就算达到 AGI。
+
+目前缺乏统计数据，暂时只有定义。
+
 ### GPT-6.3 Astra：傻逼
 ### Gemini Neon：傻逼
+
 ## 数据与构建
 
 数据保存在 `data/` 的 JSON 文件中。用 Python 3.10 或更新版本运行下面的命令，无需安装依赖、联网或配置 API 密钥。
