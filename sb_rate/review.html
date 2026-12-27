@@ -141,7 +141,7 @@ function renderRanks() {
     const cell = node('td','');
     cell.append(name);
     const zero = r.rank !== null && r.hits === 0;
-    const award = r.agi ? '✦ 达成 AGI' : zero ? '存疑' : '—';
+    const award = r.agi ? '✦ 达成 AGI' : zero ? '存疑' : '不是 AGI';
     const rate = r.rate > 0 && r.rate < 0.005 ? '<0.01' : r.rate.toFixed(2);
     if (max) tr.style.setProperty('--bar', 100*r.rate/max+'%');
     tr.append(node('td',r.rank ?? '—'),cell,node('td',r.answers.toLocaleString()),
