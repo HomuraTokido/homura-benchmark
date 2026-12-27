@@ -6,13 +6,18 @@
 <title>傻逼率 · Homura Benchmark</title>
 <style>
 *{box-sizing:border-box}
-:root{--ink:#202a34;--muted:#596571;--line:#d7dcd7;--green:#17654e;--tint:#e5f0e9;--red:#ac402a}
+:root{--ink:#202a34;--muted:#596571;--line:#d7dcd7;--green:#17654e;--tint:#e5f0e9;--red:#c62c1c}
 body{margin:0;background:#faf9f5;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
 main{max-width:1280px;padding:32px 4vw 64px;margin:auto}
 header,.bar,.tools,.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 header,.bar{justify-content:space-between}
-header{border-top:4px solid;padding:16px 0;border-bottom:1px solid var(--line)}
-h1{font:normal clamp(32px,4vw,52px)/1.15 Georgia,serif;letter-spacing:-1.5px;margin:0}
+header{border-top:4px solid;padding:12px 0;border-bottom:1px solid var(--line)}
+.masthead{font:700 25px/1.15 Georgia,serif;letter-spacing:-.8px}
+h1{display:flex;align-items:baseline;flex-wrap:wrap;margin:26px 0 28px;line-height:1.15;
+   font-size:clamp(38px,4.4vw,61px);font-weight:900;letter-spacing:.01em}
+h1 span{white-space:nowrap}
+h1 strong{font:inherit;font-size:1.32em;-webkit-text-stroke:.012em;white-space:nowrap}
+.negative{color:var(--red)}
 h2{font-size:22px;margin:0}
 .bar{margin:22px 0 10px}
 small,.muted,.meta,summary{color:var(--muted);font-size:13px}
@@ -29,9 +34,14 @@ th,td{padding:9px 14px;border-bottom:1px solid var(--line)}
 th{position:sticky;top:0;background:var(--ink);color:white;font-weight:500}
 th:first-child,td:first-child{text-align:center;width:54px}
 td:first-child{font:italic 17px Georgia,serif;color:var(--muted)}
-th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}
+th:nth-child(2),td:nth-child(2){text-align:left}
 td:nth-child(2){width:32%;white-space:normal;overflow-wrap:anywhere;min-width:160px}
-td:nth-child(5){font-weight:700;background:linear-gradient(90deg,#e8d0bd var(--bar,0%),#183f3809 0);font-size:16px}
+td:nth-child(5){font-weight:700;background:linear-gradient(90deg,#dfe3e3 var(--bar,0%),#183f3805 0);font-size:16px}
+th:last-child,td:last-child{width:15%;text-align:center}
+th:last-child{background:var(--ink);font-weight:700;letter-spacing:.12em}
+td:last-child{font-size:20px;line-height:1.45;font-weight:900;letter-spacing:.025em;-webkit-text-stroke:.01em}
+td.negative{background:#c62c1c0d;border-color:#c62c1c29}
+td.good{background:var(--tint)}
 body.with-review tbody tr{cursor:pointer}
 tbody tr:hover,.entry:hover{background:white}
 tbody tr.selected,.entry.selected{background:var(--tint);box-shadow:inset 3px 0 var(--green)}
@@ -70,16 +80,17 @@ button[aria-current=true]{border-color:var(--green);background:var(--tint);color
 <body>
 <main>
   <header>
-    <h1>Homura Benchmark</h1>
+    <div class="masthead">Homura Benchmark</div>
     <div class="tools"><small id="stats">正在读取本地记录…</small><button id="refresh">刷新</button></div>
   </header>
+  <h1 aria-live="polite"><span id="lead"></span><strong id="conclusion"></strong></h1>
   <div class="bar">
     <div class="tools"><h2>傻逼率排行</h2><small>每千次有效回答挨骂几次，越少越好</small><label><input type="checkbox" id="nonzero"> 只看挨过骂的模型</label></div>
     <small id="threshold"></small>
   </div>
   <div class="scroll">
     <table aria-label="傻逼率排行">
-      <thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂数</th><th aria-sort="ascending">每千次 ↑</th><th>存疑</th><th>末次使用</th><th>成就</th></tr></thead>
+      <thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂数</th><th aria-sort="ascending">每千次 ↑</th><th>存疑</th><th>末次使用</th><th>结论</th></tr></thead>
       <tbody id="ranks"></tbody>
     </table>
     <div id="emptyRanks" class="empty" hidden>没有符合条件的模型</div>
@@ -129,6 +140,25 @@ async function json(url, options) {
   if (!response.ok) throw new Error();
   return response.json();
 }
+function renderHeadline(rows) {
+  const count = rows.length;
+  const agi = rows.filter(r => r.agi).length;
+  const uncertain = rows.filter(r => !r.agi && !r.hits).length;
+  const verdict = $('conclusion');
+  $('lead').textContent = count ? count + ' 个模型上榜，' : '暂无模型上榜';
+  verdict.className = '';
+  verdict.textContent = '';
+  if (!count) return;
+  if (agi) {
+    verdict.className = 'good';
+    verdict.textContent = agi + ' 个达成 AGI。';
+  } else if (uncertain) {
+    verdict.textContent = uncertain + ' 个存疑。';
+  } else {
+    verdict.className = 'negative';
+    verdict.textContent = (count > 1 ? '都' : '') + '不是 AGI。';
+  }
+}
 function renderRanks() {
   $('ranks').replaceChildren();
   const rows = data.rows.filter(r => !$('nonzero').checked || r.hits);
@@ -141,12 +171,12 @@ function renderRanks() {
     const cell = node('td','');
     cell.append(name);
     const zero = r.rank !== null && r.hits === 0;
-    const award = r.agi ? '✦ 达成 AGI' : zero ? '存疑' : '不是 AGI';
+    const award = r.agi ? '达成 AGI' : zero ? '存疑' : '不是 AGI';
     const rate = r.rate > 0 && r.rate < 0.005 ? '<0.01' : r.rate.toFixed(2);
     if (max) tr.style.setProperty('--bar', 100*r.rate/max+'%');
     tr.append(node('td',r.rank ?? '—'),cell,node('td',r.answers.toLocaleString()),
       node('td',r.hits),node('td',rate),node('td',r.pending,r.pending ? 'warn' : ''),
-      node('td',r.last.slice(0,10) || '—'),node('td',award,zero ? (r.pending ? 'warn' : 'good') : 'muted'));
+      node('td',r.last.slice(0,10) || '—'),node('td',award,r.agi ? 'good' : zero ? 'muted' : 'negative'));
     if (data.cases) tr.onclick = () => filter(r.model);
     $('ranks').append(tr);
   }
@@ -270,7 +300,8 @@ async function refresh(change) {
     document.body.classList.toggle('with-review', Boolean(data.cases));
     $('nonzero').parentElement.hidden = !data.rows.some(r => !r.hits);
     $('threshold').textContent = '挨过骂就上榜。零挨骂须满 '+data.agi_minimum.toLocaleString()+' 次有效回答才上榜。';
-    $('stats').textContent = '全部记录　'+data.totals.answers.toLocaleString()+' 次回答　·　挨骂 '+data.totals.hits.toLocaleString()+' 次　·　'+data.rows.filter(r => r.agi).length+' 个 AGI';
+    $('stats').textContent = '全部记录　'+data.totals.answers.toLocaleString()+' 次回答　·　挨骂 '+data.totals.hits.toLocaleString()+' 次';
+    renderHeadline(data.rows);
     filter(data.rows.some(r => r.model === model) ? model : null);
     $('status').textContent = change ? (change.verdict === 'reset' ? '已撤销人工判定' : '已保存') : '';
   } catch {
