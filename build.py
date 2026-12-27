@@ -2,9 +2,12 @@
 import json
 import re
 import sqlite3
+from datetime import date
 from html import escape
 from pathlib import Path
 from urllib.parse import urlsplit
+
+from sb_rate.ranking import AGI_MIN_ANSWERS, rank_models
 
 ROOT = Path(__file__).resolve().parent
 TABLES = ("capabilities", "observations", "evidence_links", "input_specs",
@@ -39,6 +42,52 @@ def source(text):
         raise ValueError(address)
     return (escape(label) + f'<a href="{escape(address)}" rel="noreferrer">查看来源 ↗</a>'
             + escape("".join(parts[1:])))
+
+
+def public_board():
+    """Only publish the checked-in aggregate, never a local transcript or verdict."""
+    data = json.loads((ROOT / "data/sb_rate.json").read_text(encoding="utf-8"))
+    if set(data) != {"date", "models", "totals"}:
+        raise ValueError("Public snapshots contain date, models and totals only")
+    date.fromisoformat(data["date"])
+    counts = {"answers", "hits", "pending"}
+    for item in [data["totals"], *data["models"]]:
+        fields = counts if item is data["totals"] else counts | {"model", "last"}
+        if set(item) != fields or any(type(item[k]) is not int or item[k] < 0 for k in counts):
+            raise ValueError("Unexpected public ranking fields or counts")
+        if item["hits"] + item["pending"] > item["answers"]:
+            raise ValueError("Invalid answer count")
+    if len({r["model"] for r in data["models"]}) != len(data["models"]):
+        raise ValueError("Duplicate model in public snapshot")
+    if any(sum(r[k] for r in data["models"]) > data["totals"][k] for k in counts):
+        raise ValueError("Public rows exceed totals")
+    rows = rank_models(data["models"])
+    board = dict(rows=rows, date=data["date"], totals=data["totals"], agi_minimum=AGI_MIN_ANSWERS)
+    agi = sum(r["agi"] for r in rows)
+    unsure = sum(not r["agi"] and not r["hits"] for r in rows)
+    lead = f"{len(rows)} 个模型上榜，" if rows else "暂无模型上榜"
+    if agi:
+        verdict, color = f"{agi} 个达成 AGI。", "yes"
+    elif unsure:
+        verdict, color = f"{unsure} 个存疑。", ""
+    else:
+        verdict = "都不是 AGI。" if len(rows) > 1 else "不是 AGI。" if rows else ""
+        color = "no"
+    highest = max((r["rate"] for r in rows), default=0) or 1
+    lines = []
+    for r in rows:
+        badge, tone = ("达成 AGI", "yes") if r["agi"] else ("不是 AGI", "no") if r["hits"] else ("存疑", "")
+        rate = "&lt;0.01" if 0 < r["rate"] < 0.005 else f'{r["rate"]:.2f}'
+        lines.append(f'<tr><td>{r["rank"]}</td><td>{escape(r["model"])}</td>'
+                     f'<td>{r["answers"]:,}</td><td>{r["hits"]:,}</td>'
+                     f'<td style="--rate:{100*r["rate"]/highest:.2f}%">{rate}</td>'
+                     f'<td>{r["pending"]}</td><td>{escape(r["last"])}</td>'
+                     f'<td class="{tone}">{badge}</td></tr>')
+    return dict(lead=lead, verdict=verdict, tone=color, ranking="\n".join(lines),
+                boardDate=data["date"].replace("-", "."), totalAnswers=f'{data["totals"]["answers"]:,}',
+                totalHits=f'{data["totals"]["hits"]:,}', threshold=f'{AGI_MIN_ANSWERS:,}',
+                boardJSON=json.dumps(board, ensure_ascii=False).replace("<", "\\u003c"),
+                shareJS=(ROOT / "share.js").read_text(encoding="utf-8"))
 
 
 def render(db):
@@ -134,7 +183,7 @@ def render(db):
                 notes.append("</article>")
             matrix.append(f'<details><summary><span>{escape(task)}</span>{"".join(cells)}</summary>'
                           f'<div class="info"><p>{escape(scope)}</p>{"".join(notes)}</div></details>')
-    values = dict(models=len(models), cases=len(cases), prices="\n".join(prices),
+    values = dict(**public_board(), models=len(models), cases=len(cases), prices="\n".join(prices),
                   matrix="\n".join(matrix), opinions="".join(opinions),
                   date=query("SELECT max(as_of) FROM api_prices")[0][0])
     template = (ROOT / "template.html").read_text(encoding="utf-8")

@@ -3,14 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Homura Benchmark · 这件事能交给谁？</title>
+<title>Homura Benchmark · 5 个模型上榜，都不是 AGI。</title>
+<link rel="canonical" href="https://agi.homura-tokido.com/">
+<meta name="description" content="统计我骂大模型傻逼的次数。挨过骂就上榜，答满一千次没挨过骂才算 AGI。附真实任务对照表和 API 成本试算。">
+<meta property="og:title" content="5 个模型上榜，都不是 AGI。 · Homura Benchmark">
+<meta property="og:description" content="我让 GPT-6.3 Astra 写了个统计自己挨骂次数的程序。写着写着，它从第三名掉到了第四名。">
+<meta property="og:url" content="https://agi.homura-tokido.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://agi.homura-tokido.com/docs/2026-12-27-sb-rate.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#faf9f5;color:#202a34;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
-main{max-width:1200px;padding:44px 5vw 80px;margin:auto}
-header{border-top:4px solid;padding:20px 0 12px}
+body{margin:0;background:#faf9f5;color:#202a34;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1300px;padding:26px 4vw 80px;margin:auto}
+header{border-top:4px solid;padding:11px 0;border-bottom:1px solid #cbd0cd}
 small,footer,.ref{color:#536170;font-size:14px}
-h1{font:normal clamp(34px,5vw,59px)/1.15 Georgia;margin:12px 0;letter-spacing:-1px}
+h1{display:flex;align-items:baseline;flex-wrap:wrap;font-size:clamp(40px,4.6vw,65px);line-height:1.14;font-weight:900;margin:23px 0 27px;letter-spacing:.01em}
+h1 strong{font:inherit;font-size:1.32em;-webkit-text-stroke:.012em}
+h1 span,h1 strong{white-space:nowrap}
 h2{font-size:21px;margin:30px 0 8px}
 p{margin:6px 0 13px}
 a{color:#165878;text-underline-offset:3px}
@@ -42,6 +52,44 @@ th:first-child,td:first-child{text-align:left}
 td:last-child{font-weight:650;background:#e6eceb}
 label{font-size:14px}
 input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-radius:4px;display:block}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px solid #2572bd;outline-offset:4px}
+[id]{scroll-margin-top:18px}
+header,.line,.actions,.links,.subhead{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+.brand{font:700 28px/1.2 Georgia,serif;letter-spacing:-.9px}
+header nav{padding:0;gap:25px;font-size:15px;font-weight:600}
+header a,.brand,.links a{color:inherit;text-decoration:none}
+header a:hover,.links a:hover{color:#c62c1c;text-decoration:underline}
+.issue.line{margin-top:12px;color:#536170;font-size:14px;font-variant-numeric:tabular-nums}
+.issue b{font-weight:500;color:#202a34}
+.line{margin:0 0 10px;align-items:baseline}
+.line h2,.subhead h2{margin:0}
+.line>div{display:flex;align-items:baseline;gap:13px}
+.no{color:#c62c1c}
+.yes{color:#17654e}
+.board{font-size:15px}
+.board th,.board td{padding:9px 14px;border-bottom:1px solid #d7dcd7}
+.board th:first-child,.board td:first-child,.board th:last-child,.board td:last-child{text-align:center}
+.board td:first-child{font:italic 18px Georgia,serif;color:#596571}
+.board th:nth-child(2),.board td:nth-child(2){text-align:left}
+.board td:nth-child(2){width:30%;font-weight:650}
+.board td:nth-child(5){font-size:17px;font-weight:700;background:linear-gradient(90deg,#dfe3e3 var(--rate),#183f3805 0)}
+.board td:last-child{width:15%;font-weight:900;font-size:20px;line-height:1.45;letter-spacing:.025em;-webkit-text-stroke:.01em}
+.board td.no{background:#c62c1c0d;border-color:#c62c1c29}
+.board td.yes{background:#e5f0e9}
+.actions{padding:22px 0 24px;border-bottom:1px solid #cbd0cd}
+.anecdote{flex:1 1 430px;border-left:4px solid #c62c1c;padding:1px 0 1px 14px;font-size:16px;margin:0}
+.links{justify-content:flex-start;font-size:14px;gap:16px;font-weight:600}
+.links button{border:0;padding:0}
+.links #save{display:inline-flex;align-items:center;gap:9px;padding:10px 17px;background:#202a34;color:#fff;border-radius:4px}
+.links #save:hover{background:#c62c1c}
+#save:disabled{opacity:.65;cursor:wait}
+#method[aria-expanded=true]{text-decoration:underline;text-underline-offset:4px}
+#method-text{max-width:82ch;margin:18px 0;font-size:15px}
+#status:not(:empty){display:block;margin-top:8px}
+.subhead{margin:40px 0 10px;border-top:4px solid;padding-top:16px}
+.subhead h2{font-size:34px;line-height:1.25}
+#expand{margin-bottom:12px}
 @media(max-width:720px){
  main{padding:22px 10px}
  .head,summary{font-size:12px}
@@ -55,13 +103,40 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
 </style>
 </head>
 <body><main>
-<header><small>6 款模型　·　58 条观察</small>
-<h1>Homura Benchmark</h1>
-<b>完全不严谨，极度主观，纯属娱乐</b></header>
-<p>这件事能交给谁？点开任务，看看模型做成过什么，当时用了哪些工具。</p>
+<header id="ranking">
+<a class="brand" href="#ranking">Homura Benchmark</a>
+<nav aria-label="主导航"><a href="#ranking">有多傻逼？</a><a href="#tasks">有多聪明？</a><a href="#cost">API 试算</a><a href="https://github.com/HomuraTokido/homura-benchmark">GitHub ↗</a></nav>
+</header>
+<section aria-labelledby="headline">
+<div class="issue line"><b>完全不严谨，极度主观，纯属娱乐。</b><span>2026.12.27　·　全部记录　6,251 次有效回答　·　挨骂 35 次</span></div>
+<h1 id="headline"><span>5 个模型上榜，</span><strong class="no">都不是 AGI。</strong></h1>
+<div class="line"><div><h2>傻逼率排行榜</h2><small>每千次回答挨骂几次，越少越聪明</small></div><small>挨过骂就上榜。零挨骂须满 1,000 次有效回答才上榜。</small></div>
+<div class="scroll"><table class="board" aria-label="傻逼率排行榜">
+<thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂次数</th><th aria-sort="ascending">每千次 ↑</th><th>存疑</th><th>末次使用</th><th>结论</th></tr></thead>
+<tbody><tr><td>1</td><td>claude-opus-5</td><td>907</td><td>4</td><td style="--rate:53.43%">4.41</td><td>0</td><td>2026-12-08</td><td class="no">不是 AGI</td></tr>
+<tr><td>2</td><td>deepseek-v4-flash-vision-exp</td><td>203</td><td>1</td><td style="--rate:59.68%">4.93</td><td>0</td><td>2026-09-05</td><td class="no">不是 AGI</td></tr>
+<tr><td>3</td><td>claude-opus-5-5</td><td>3,099</td><td>19</td><td style="--rate:74.27%">6.13</td><td>0</td><td>2026-11-09</td><td class="no">不是 AGI</td></tr>
+<tr><td>4</td><td>gpt-6.3-astra</td><td>562</td><td>4</td><td style="--rate:86.22%">7.12</td><td>0</td><td>2026-12-27</td><td class="no">不是 AGI</td></tr>
+<tr><td>5</td><td>claude-fable-5-1</td><td>848</td><td>7</td><td style="--rate:100.00%">8.25</td><td>0</td><td>2026-10-23</td><td class="no">不是 AGI</td></tr></tbody>
+</table></div>
+<div class="actions">
+<p class="anecdote">我让 GPT-6.3 Astra 写了个程序，统计我骂各个大模型「傻逼」的次数。<br><b>写着写着，它自己又挨了一次骂，从第三名掉到了第四名。</b></p>
+<div class="links"><button id="method" aria-controls="method-text" aria-expanded="false">评测方法</button>
+<a href="https://github.com/HomuraTokido/homura-benchmark/blob/main/sb_rate/README.md">生成自己的榜单 ↗</a>
+<button id="save"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>下载分享图</button></div>
+</div>
+<small id="status" role="status"></small>
+<div id="method-text" hidden>
+<p><b>傻逼率 = 挨骂次数 ÷ 有效回答数 × 1,000。</b> 对同一条回答连骂几句只算一次。中途打断时已经给出实质内容的回答也算。按记录中的模型和版本合并，滚动别名可能涵盖多个版本。</p>
+<p>我用正则筛出候选，再让本机 Qwen3.5 看上下文。引用、讨论词义、创作台词和骂第三方都不算。无法归因的记录不分配给模型。满 1,000 次回答、零挨骂且无存疑才算 AGI。</p>
+<p>名次挨得近，可能就差我多骂一句。用了一次就弃了的模型，以后也没机会再挨骂。<a href="https://github.com/HomuraTokido/homura-benchmark#有多傻逼">看 Astra 怎么掉了一名 ↗</a></p>
+</div>
+</section>
+<div class="subhead" id="tasks"><h2>有多聪明？</h2><small>任务对照表　·　6 款模型　·　58 条观察</small></div>
+<p><b>这件事能交给谁？</b> 点开任务，看看模型做成过什么，当时用了哪些工具。</p>
 <p>「能」表示有成功案例。「高概率能」表示关键步骤已有相近实绩。「低概率能」表示还缺关键证据，成败难说。「未知」留给尚无判断的格子。</p>
 <small>出处只说明参考了什么，判断由本项目给出。DeepSeek 各版本合列，表头角标是最新收录版。格内有灰色角标时，该项实绩只见于旧版，标出其中最新的一版。</small>
-<nav><a href="#matrix">任务对照</a><a href="#cost">API 试算</a><a href="README.md">说明与实测成本</a></nav>
+<nav><a href="#matrix">任务对照</a><a href="#cost">API 试算</a><a href="https://github.com/HomuraTokido/homura-benchmark#成本与-token-效率">说明与实测成本 ↗</a></nav>
 <section></section>
 <button id="expand">展开全部依据</button>
 <section id="matrix"><div class="head"><span>任务与能力</span><span>Claude Fable 5.2</span><span>Claude（内部研究版）</span><span>DeepSeek V4.1 Flash <sup class="version" title="最新收录版本 1214">1214</sup></span><span>GPT-6.2 Astra</span><span>GPT-6.3 Astra</span><span>OpenAI 内部模型</span></div>
@@ -134,6 +209,149 @@ input{max-width:150px;padding:8px;font:inherit;border:1px solid #a7adb3;border-r
 <footer>原始案例有官方演示、独立评测和社区自述。时期可能是资料收录时间，模型表现未由本项目逐一复测。</footer>
 </main>
 <script>
+function drawRankingPoster(board) {
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const paper = '#faf9f5', ink = '#202a34', red = '#c62c1c', green = '#17654e';
+  const muted = '#566370', line = '#d4d9d6';
+  const sans = 'Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+  const serif = 'Georgia, "Times New Roman", serif';
+  const number = n => n.toLocaleString('en-US');
+  const left = 76, right = 1844, width = right - left;
+  const rows = [...board.rows].sort((a, b) => a.rank - b.rank);
+  const count = rows.length;
+  const agi = rows.filter(r => r.agi).length;
+  const unsure = rows.filter(r => !r.agi && !r.hits).length;
+  const maxRate = rows.reduce((max, r) => Math.max(max, r.rate), 0);
+
+  // 先量模型名，再按实际行数确定整张图的高度。
+  ctx.font = '700 42px ' + sans;
+  const names = rows.map(({model}) => {
+    const lines = [];
+    let part = '';
+    for (const ch of model) {
+      if (part && ctx.measureText(part + ch).width > 650) {
+        lines.push(part);
+        part = '';
+      }
+      part += ch;
+    }
+    return [...lines, part];
+  });
+  const heights = names.map(lines => 104 + (lines.length - 1) * 52);
+  const tableTop = 450, bodyTop = tableTop + 86;
+  const bottom = bodyTop + (count ? heights.reduce((a, b) => a + b, 0) : 148);
+  canvas.width = 1920;
+  canvas.height = bottom + 258;
+  ctx.textBaseline = 'middle';
+
+  function rect(x, y, w, h, color) {
+    ctx.fillStyle = color;
+    ctx.fillRect(x, y, w, h);
+  }
+  function text(value, x, y, size, weight, color, align = 'left', limit = width, family = sans) {
+    ctx.font = weight + ' ' + size + 'px ' + family;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.fillText(value, x, y, limit);
+  }
+  rect(0, 0, canvas.width, canvas.height, paper);
+  rect(left, 48, width, 9, ink);
+  text('Homura Benchmark', left, 112, 58, 700, ink, 'left', 980, serif);
+  text(board.date.replaceAll('-', '.'), right, 112, 44, 500, muted, 'right');
+  rect(left, 166, width, 2, line);
+
+  const lead = count ? count + ' 个模型上榜，' : '暂无模型上榜。';
+  const verdict = !count ? '' : agi ? agi + ' 个达成 AGI。' :
+    unsure ? unsure + ' 个存疑。' : (count > 1 ? '都' : '') + '不是 AGI。';
+  ctx.font = '900 122px ' + sans;
+  const leadWidth = ctx.measureText(lead).width;
+  ctx.font = '900 156px ' + sans;
+  const scale = Math.min(1, width / (leadWidth + ctx.measureText(verdict).width));
+  ctx.textBaseline = 'alphabetic';
+  text(lead, left, 324, 122 * scale, 900, ink);
+  text(verdict, left + leadWidth * scale, 324, 156 * scale, 900, agi ? green : unsure ? ink : red);
+  ctx.textBaseline = 'middle';
+
+  text('傻逼率排行', left, 394, 46, 900, ink);
+  text('每千次有效回答挨骂几次，越少越好', 336, 394, 33, 400, muted, 'left', 570);
+  const {answers, hits} = board.totals;
+  text('全部记录　' + number(answers) + ' 次回答  ·  挨骂 ' + number(hits) + ' 次',
+    right, 394, 37, 600, ink, 'right', 880);
+
+  rect(left, tableTop, width, 86, ink);
+  const header = tableTop + 43;
+  text('名次', 136, header, 35, 600, paper, 'center');
+  text('模型', 212, header, 35, 600, paper);
+  text('有效回答', 1066, header, 35, 600, paper, 'right');
+  text('挨骂次数', 1266, header, 35, 600, paper, 'right');
+  text('每千次 ↑', 1518, header, 35, 600, paper, 'right');
+  text('结论', 1697, header, 35, 700, paper, 'center');
+  let y = bodyTop;
+  if (!count) text('还没有模型达到上榜条件', 960, y + 74, 40, 500, muted, 'center');
+  rows.forEach((r, i) => {
+    const h = heights[i], mid = y + h / 2;
+    const rate = r.rate > 0 && r.rate < 0.005 ? '<0.01' : r.rate.toFixed(2);
+    rect(1300, y, 250, h, '#f2f2ee');
+    if (maxRate) rect(1300, y, 250 * r.rate / maxRate, h, '#dfe4e3');
+    rect(1550, y, 294, h, r.agi ? '#e5f0e9' : r.hits ? '#f8ece7' : '#efeee8');
+    text(r.rank, 136, mid, 45, 'italic', muted, 'center', 104, serif);
+    names[i].forEach((part, j) => text(part, 212, y + 52 + 52 * j, 42, 700, ink));
+    text(number(r.answers), 1066, mid, 43, 500, ink, 'right', 180);
+    text(number(r.hits), 1266, mid, 43, 500, ink, 'right', 164);
+    text(rate, 1518, mid, 47, 700, ink, 'right', 196);
+    text(r.agi ? '达成 AGI' : r.hits ? '不是 AGI' : '存疑',
+      1697, mid, 50, 900, r.agi ? green : r.hits ? red : muted, 'center', 268);
+    y += h;
+    rect(left, y - 2, width, 2, line);
+  });
+
+  rect(left, bottom, width, 3, ink);
+  text('上榜规则', left, bottom + 62, 36, 700, ink);
+  text('挨过骂就上榜。满 ' + number(board.agi_minimum) + ' 次有效回答，零挨骂、无存疑，才算 AGI。',
+    254, bottom + 62, 36, 400, muted, 'left', right - 254);
+  rect(left, bottom + 116, width, 2, line);
+  rect(left, bottom + 158, 12, 58, red);
+  text('agi.homura-tokido.com', left + 36, bottom + 186, 68, 700, ink, 'left', 980, serif);
+  text('名次挨得近，可能只差一句骂。', right, bottom + 186, 36, 500, muted, 'right', 700);
+  return canvas;
+}
+
+async function downloadRankingPoster(board) {
+  const canvas = drawRankingPoster(board);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+  if (!blob) throw new Error('无法生成榜单 PNG');
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(blob);
+  try {
+    link.href = url;
+    link.download = 'homura-benchmark-' + board.date + '.png';
+    link.click();
+  } finally {
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+}
+
+const publicBoard = {"rows": [{"model": "claude-opus-5", "rank": 1, "agi": false, "answers": 907, "hits": 4, "pending": 0, "rate": 4.410143329658214, "last": "2026-12-08"}, {"model": "deepseek-v4-flash-vision-exp", "rank": 2, "agi": false, "answers": 203, "hits": 1, "pending": 0, "rate": 4.926108374384237, "last": "2026-09-05"}, {"model": "claude-opus-5-5", "rank": 3, "agi": false, "answers": 3099, "hits": 19, "pending": 0, "rate": 6.131010003226847, "last": "2026-11-09"}, {"model": "gpt-6.3-astra", "rank": 4, "agi": false, "answers": 562, "hits": 4, "pending": 0, "rate": 7.117437722419929, "last": "2026-12-27"}, {"model": "claude-fable-5-1", "rank": 5, "agi": false, "answers": 848, "hits": 7, "pending": 0, "rate": 8.254716981132075, "last": "2026-10-23"}], "date": "2026-12-27", "totals": {"answers": 6251, "hits": 35, "pending": 0}, "agi_minimum": 1000};
+document.getElementById("save").onclick = async function () {
+  const status = document.getElementById("status");
+  this.disabled = true;
+  status.textContent = "";
+  try {
+    await downloadRankingPoster(publicBoard);
+    status.textContent = "已生成 PNG 分享图。";
+  } catch {
+    status.textContent = "图片生成失败，请重试或直接截取榜单。";
+  } finally {
+    this.disabled = false;
+  }
+};
+document.getElementById("method").onclick = function () {
+  const panel = document.getElementById("method-text");
+  panel.hidden = !panel.hidden;
+  this.setAttribute("aria-expanded", String(!panel.hidden));
+  this.textContent = panel.hidden ? "评测方法" : "收起评测方法";
+};
 document.getElementById("expand").onclick = function () {
   const all = [...document.querySelectorAll("details")];
   const open = all.some(item => !item.open);

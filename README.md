@@ -8,7 +8,7 @@
 
 ![2026 年 12 月 27 日傻逼率排行榜。6,251 次有效回答，挨骂 35 次。5 个模型上榜，都不是 AGI。](docs/2026-12-27-sb-rate.png)
 
-[用自己的聊天记录生成排行榜](sb_rate/README.md) · [在线查看任务对照表](https://homura-tokido.com/homura-benchmark/)
+[看排行榜、下载分享图](https://agi.homura-tokido.com/) · [用自己的聊天记录生成排行榜](sb_rate/README.md) · [在线查看任务对照表](https://agi.homura-tokido.com/#tasks)
 
 ## 有多傻逼？
 
@@ -60,7 +60,7 @@ Claude Opus 5.5 一句话都没说，靠着 6.13‰ 白捡了一名。
 
 我没准备一套题让每个模型轮流做。平时看到一个模型做成了什么，就记一笔。等下次有个差不多的活，翻出来看看它当时是怎么做成的。
 
-[在线查看任务对照表](https://homura-tokido.com/homura-benchmark/) · [原始记录](data/observations.json) · [能力推断](data/inferences.json) · [成本与 Token 效率](#成本与-token-效率)
+[在线查看任务对照表](https://agi.homura-tokido.com/#tasks) · [原始记录](data/observations.json) · [能力推断](data/inferences.json) · [成本与 Token 效率](#成本与-token-效率)
 
 下载仓库后，双击 `index.html` 即可离线看表。展开任意一行可以看案例、条件和出处。
 
@@ -172,7 +172,7 @@ Claude Opus 5.5 一句话都没说，靠着 6.13‰ 白捡了一名。
 
 ## 数据与构建
 
-下方命令只构建任务对照表。傻逼率排行榜有[单独的本地工具](sb_rate/README.md)，两者不共用数据库。
+公开页面从 [榜单汇总](data/sb_rate.json) 和任务数据构建。分享图由浏览器在本地生成，附带榜单日期和网址。自己的对话用[本地工具](sb_rate/README.md)统计，构建公开页面不会读取私人数据库。
 
 任务对照表的数据保存在 `data/` 的 JSON 文件中。用 Python 3.10 或更新版本运行下面的命令，无需安装依赖、联网或配置 API 密钥。
 
@@ -180,7 +180,7 @@ Claude Opus 5.5 一句话都没说，靠着 6.13‰ 白捡了一名。
 python3 build.py
 ```
 
-会在仓库根目录生成或覆盖 `index.html` 和 `benchmark.sqlite3`。网页随仓库提供，SQLite 文件可以随时重建。修改数据请编辑 JSON。
+会在仓库根目录生成或覆盖 `index.html` 和 `benchmark.sqlite3`。网页随仓库提供，SQLite 文件可以随时重建。修改数据请编辑 JSON。榜单更新时只填写日期、全量计数与获准公开的模型汇总，名次、每千次挨骂次数和 AGI 结论由程序计算。
 
 API 报价按 `(model, currency, tier)` 分组，网页展示每组最新的 `as_of` 记录及其日期；SQLite 保留全部历史。某一模型、币种或档位更新时，追加该组的新日期记录即可，不必复制其他模型或未变化的档位。若某档位正式停用或改名，须另行处理其停用状态；当前数据格式没有停用字段。
 

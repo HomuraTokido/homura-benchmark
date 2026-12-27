@@ -6,13 +6,10 @@ import unicodedata
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime
-from fractions import Fraction
-
+from .ranking import AGI_MIN_ANSWERS, UNKNOWN, rank_models
 from .store import digest, graph
 
-UNKNOWN = "模型未知"
 UNASSIGNED = "未归因"
-AGI_MIN_ANSWERS = 1000
 # Match SB as a token (including next to Chinese), not the end of USB.
 SEP = r"[\s.。,，·_\-*~～/]{0,5}"
 WORDS = re.compile(
@@ -125,19 +122,8 @@ class Board:
                 hits[model] += 1
             elif "unsure" in decisions:
                 pending[model] += 1
-        rows = []
-        eligible = [m for m in totals
-                    if m != UNKNOWN and (hits[m] > 0 or totals[m] >= AGI_MIN_ANSWERS)]
-        eligible.sort(key=lambda m: (Fraction(hits[m], totals[m]), m))
-        last_rate = rank = None
-        for i, model in enumerate(eligible, 1):
-            rate = Fraction(1000 * hits[model], totals[model])
-            if rate != last_rate:
-                rank = i
-            last_rate = rate
-            rows.append(dict(model=model, rank=rank, agi=not hits[model] and not pending[model],
-                             answers=totals[model], hits=hits[model], pending=pending[model],
-                             rate=float(rate), last=latest[model]))
+        rows = rank_models(dict(model=m, answers=totals[m], hits=hits[m], pending=pending[m],
+                                last=latest[m]) for m in totals)
         return dict(rows=rows, agi_minimum=AGI_MIN_ANSWERS, unknown=unknown,
                     totals=dict(answers=sum(totals.values()), hits=sum(hits.values()),
                                 pending=sum(pending.values())),
