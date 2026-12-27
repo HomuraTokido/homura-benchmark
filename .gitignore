@@ -5,3 +5,10 @@ __pycache__/
 *.db
 .env*
 private/
+
+# Raw chat exports and developer-tool transcripts stay local.
+*.jsonl
+*.jsonl.zstd
+conversations*.json
+chat.html
+*.zip

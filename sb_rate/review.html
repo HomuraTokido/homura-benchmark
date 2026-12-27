@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>傻逼率 · Homura Benchmark</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202a34;--muted:#596571;--line:#d7dcd7;--green:#17654e;--tint:#e5f0e9;--red:#ac402a}
+body{margin:0;background:#faf9f5;color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1280px;padding:32px 4vw 64px;margin:auto}
+header,.bar,.tools,.meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+header,.bar{justify-content:space-between}
+header{border-top:4px solid;padding:16px 0;border-bottom:1px solid var(--line)}
+h1{font:normal clamp(32px,4vw,52px)/1.15 Georgia,serif;letter-spacing:-1.5px;margin:0}
+h2{font-size:22px;margin:0}
+.bar{margin:22px 0 10px}
+small,.muted,.meta,summary{color:var(--muted);font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1px solid #b7c1c3;border-radius:4px;padding:4px 12px}
+button:enabled:hover,button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{cursor:default;opacity:.45}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+label,summary{cursor:pointer}
+input{accent-color:var(--green);vertical-align:-1px}
+.scroll{max-height:42vh;overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
+th,td{padding:9px 14px;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--ink);color:white;font-weight:500}
+th:first-child,td:first-child{text-align:center;width:54px}
+td:first-child{font:italic 17px Georgia,serif;color:var(--muted)}
+th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}
+td:nth-child(2){width:32%;white-space:normal;overflow-wrap:anywhere;min-width:160px}
+td:nth-child(5){font-weight:700;background:linear-gradient(90deg,#e8d0bd var(--bar,0%),#183f3809 0);font-size:16px}
+tr{cursor:pointer}
+tbody tr:hover,.entry:hover{background:white}
+tbody tr.selected,.entry.selected{background:var(--tint);box-shadow:inset 3px 0 var(--green)}
+.model,.entry{padding:0;border:0;border-radius:0;text-align:left;font-weight:600;overflow-wrap:anywhere}
+.model:enabled:hover,.entry:enabled:hover{color:var(--green);background:transparent}
+.good{color:var(--green);font-weight:650}
+.warn{color:var(--red);font-weight:600}
+.empty{color:var(--muted);text-align:center;padding:30px 12px}
+#scope{max-width:34ch;overflow-wrap:anywhere;color:var(--green);font-weight:600}
+.review{display:grid;grid-template-columns:32% minmax(0,1fr);border-top:2px solid;border-bottom:1px solid var(--line)}
+#queue{max-height:70vh;overflow:auto;border-right:1px solid var(--line)}
+.entry{display:block;width:100%;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:400}
+.entry:enabled:hover{background:#e5f0e980}
+.meta{gap:4px 10px;overflow-wrap:anywhere}
+.meta strong{color:var(--ink)}
+.entry .meta strong{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.excerpt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;margin:4px 0}
+#detail{padding:14px 20px;background:#fffefa;min-width:0;overflow-wrap:anywhere}
+#detail>.meta{justify-content:space-between}
+#thread{margin:10px 0}
+summary{color:var(--green);width:fit-content}
+.history{max-height:36vh;overflow:auto}
+article{margin-top:10px;padding:8px 14px;border-left:3px solid var(--line)}
+.answer{border-color:var(--green);background:#eff5f1}
+.hit{border-color:var(--red);background:#fcf0ea}
+.hit strong{color:var(--red)}
+.copy{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:4px}
+.answer .copy,.hit .copy{max-height:21vh;overflow:auto}
+#reason{border-top:1px dashed #ccd2cf;padding:10px 0;max-height:16vh;overflow:auto;white-space:pre-wrap}
+fieldset{border:none;margin:0;padding:0;min-width:0}
+fieldset .tools{gap:8px}
+button[aria-current=true]{border-color:var(--green);background:var(--tint);color:var(--green);font-weight:600}
+#undo{margin-left:auto}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Homura Benchmark</h1>
+    <div class="tools"><small id="stats">正在读取本地记录…</small><button id="refresh">刷新</button></div>
+  </header>
+  <div class="bar">
+    <div class="tools"><h2>傻逼率排行</h2><small>每千次有效回答挨骂几次，越少越好</small><label><input type="checkbox" id="nonzero"> 只看挨过骂的模型</label></div>
+    <small>零挨骂即达成 AGI。也可能是期望太低，或者用一次就弃了。</small>
+  </div>
+  <div class="scroll">
+    <table aria-label="傻逼率排行">
+      <thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂数</th><th aria-sort="ascending">每千次 ↑</th><th>待确认</th><th>末次使用</th><th>成就</th></tr></thead>
+      <tbody id="ranks"></tbody>
+    </table>
+    <div id="emptyRanks" class="empty" hidden>没有符合条件的模型</div>
+  </div>
+  <small>按记录中的模型标识合并。滚动别名可能覆盖多个版本，日期仅反映已导入的记录。</small>
+  <div class="bar">
+    <div class="tools"><h2>人工复核</h2><span id="scope"></span><small id="count"></small></div>
+    <div class="tools">
+      <span id="status" role="status"></span>
+      <button id="all" aria-pressed="true">全部模型</button>
+      <label><input type="checkbox" id="pending"> 只看待复核</label>
+    </div>
+  </div>
+  <div class="review">
+    <div id="queue" aria-label="候选列表"></div>
+    <section id="detail" aria-label="候选详情" hidden>
+      <div class="meta"><strong id="name"></strong><span id="decision"></span></div>
+      <div id="thread"></div>
+      <div id="reason"></div>
+      <fieldset id="actions" aria-label="人工更正">
+        <div class="tools">
+          <b>人工判定</b>
+          <button value="yes">算挨骂</button>
+          <button value="no">不算</button>
+          <button value="unsure">待复核</button>
+          <button value="reset" id="undo">撤销人工判定</button>
+        </div>
+      </fieldset>
+    </section>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const labels = {yes:'算挨骂',no:'不算',unsure:'待复核'};
+let data = {rows:[],cases:[]}, model = null, current = null, request;
+
+function node(tag, text, cls = '') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  el.className = cls;
+  return el;
+}
+async function json(url, options) {
+  const response = await fetch(url, {cache:'no-store', ...options});
+  if (!response.ok) throw new Error();
+  return response.json();
+}
+function renderRanks() {
+  $('ranks').replaceChildren();
+  const rows = data.rows.filter(r => !$('nonzero').checked || r.hits);
+  const max = Math.max(0,...rows.map(r => r.rate));
+  $('emptyRanks').hidden = rows.length > 0;
+  for (const r of rows) {
+    const tr = node('tr','',model === r.model ? 'selected' : '');
+    const name = node('button', r.model, 'model');
+    name.setAttribute('aria-pressed', model === r.model);
+    const cell = node('td','');
+    cell.append(name);
+    const zero = r.rank !== null && r.hits === 0;
+    const award = zero ? (r.pending > 0 ? 'AGI 待确认' : '✦ 达成 AGI') : '—';
+    const rate = r.rate > 0 && r.rate < 0.005 ? '<0.01' : r.rate.toFixed(2);
+    if (max) tr.style.setProperty('--bar', 100*r.rate/max+'%');
+    tr.append(node('td',r.rank ?? '—'),cell,node('td',r.answers.toLocaleString()),
+      node('td',r.hits),node('td',rate),node('td',r.pending,r.pending ? 'warn' : ''),
+      node('td',r.last.slice(0,10) || '—'),node('td',award,zero ? (r.pending ? 'warn' : 'good') : 'muted'));
+    tr.onclick = () => filter(r.model);
+    $('ranks').append(tr);
+  }
+}
+function filter(value) {
+  model = value;
+  $('all').setAttribute('aria-pressed',model === null);
+  $('scope').textContent = model ?? '';
+  renderRanks();
+  renderQueue();
+}
+function verdict(c) {
+  return (c.manual ? '人工 · ' : '') + labels[c.verdict];
+}
+function renderQueue() {
+  const cases = data.cases.filter(c => (model === null || c.model === model) &&
+    (!$('pending').checked || c.verdict === 'unsure'));
+  $('count').textContent = cases.length + ' 条候选';
+  const queue = $('queue');
+  queue.replaceChildren();
+  if (!cases.length) {
+    queue.append(node('div',$('pending').checked ? '暂无待复核的候选' : '暂无候选记录','empty'));
+    request?.abort();
+    current = null;
+    $('detail').hidden = true;
+    $('thread').replaceChildren();
+    return;
+  }
+  let selected = 0;
+  cases.forEach((c,i) => {
+    const button = node('button','','entry');
+    const meta = node('span','','meta');
+    meta.append(node('strong',c.model),node('span',verdict(c),c.verdict === 'unsure' ? 'warn' : ''));
+    button.append(meta,node('span',c.text,'excerpt'),node('small',c.at));
+    button.onclick = () => show(c,button);
+    queue.append(button);
+    if (c.id === current?.id) selected = i;
+  });
+  show(cases[selected],queue.children[selected]);
+  if (!selected) queue.scrollTop = 0;
+}
+function show(c, button) {
+  const prev = $('queue').querySelector('.selected');
+  prev?.classList.remove('selected');
+  prev?.removeAttribute('aria-current');
+  button.classList.add('selected');
+  button.setAttribute('aria-current','true');
+  current = c;
+  $('detail').hidden = false;
+  $('name').textContent = c.model;
+  $('decision').textContent = c.at + '　·　' + verdict(c);
+  $('reason').textContent = '裁判理由　' + (c.reason || '暂无裁判理由');
+  $('reason').scrollTop = 0;
+  $('undo').disabled = !c.manual;
+  for (const b of $('actions').querySelectorAll('button')) {
+    b.setAttribute('aria-current',c.manual && b.value === c.verdict);
+  }
+  loadThread(c);
+}
+function message(m, cls) {
+  const article = node('article','',cls);
+  const role = cls === 'hit' ? '命中原文 · 用户' : cls === 'answer' ? '对应回答' :
+    m.kind === 'answer' ? '助手' : m.kind === 'user' ? '用户' : '对话缺失';
+  const meta = node('div','','meta');
+  meta.append(node('strong',role),node('span',[m.model,m.at,m.partial ? '片段' : ''].filter(Boolean).join(' · ')));
+  article.append(meta,node('div',m.text,'copy'));
+  return article;
+}
+async function loadThread(c) {
+  request?.abort();
+  request = new AbortController();
+  const {signal} = request;
+  const thread = $('thread');
+  thread.textContent = '正在读取原始对话…';
+  try {
+    const {messages} = await json('case?id=' + encodeURIComponent(c.id),{signal});
+    if (signal.aborted) return;
+    const last = messages.length - 1;
+    if (last < 0) throw new Error();
+    let start = last;
+    while (start && messages[start - 1].kind === 'user') start--;
+    start = start && messages[start - 1].kind === 'answer' ? start - 1 : last;
+    thread.replaceChildren();
+    if (start) {
+      const details = node('details','');
+      const history = node('div','','history');
+      details.append(node('summary','更早的对话 · ' + start + ' 条'),history);
+      details.ontoggle = () => {
+        if (details.open && !history.childElementCount) {
+          for (let i = 0; i < start; i++) history.append(message(messages[i],''));
+        }
+      };
+      thread.append(details);
+    }
+    if (start < last) {
+      thread.append(message(messages[start],'answer'));
+      for (let i=start+1;i<last;i++) thread.append(message(messages[i],''));
+    }
+    else thread.append(node('div','未找到紧邻的模型回答','muted'));
+    thread.append(message(messages[last],'hit'));
+  } catch {
+    if (signal.aborted) return;
+    const retry = node('button','重试');
+    retry.onclick = () => loadThread(c);
+    thread.replaceChildren(node('span','原始对话读取失败　','warn'),retry,message(c,'hit'));
+  }
+}
+async function refresh(change) {
+  $('actions').disabled = $('refresh').disabled = true;
+  $('status').className = 'muted';
+  $('status').textContent = change ? '正在保存…' : '正在刷新…';
+  let saved = false;
+  try {
+    if (change) {
+      const result = await json('review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(change)});
+      if (!result.ok) throw new Error();
+      saved = true;
+    }
+    data = await json('data');
+    const sum = field => data.rows.reduce((total,row) => total+row[field],0).toLocaleString();
+    $('stats').textContent = sum('answers')+' 次回答　·　挨骂 '+sum('hits')+' 次　·　'+data.cases.length+' 条候选　·　'+data.unknown+' 条未归因';
+    filter(data.rows.some(r => r.model === model) ? model : null);
+    $('status').textContent = change ? (change.verdict === 'reset' ? '已撤销人工判定' : '已保存') : '';
+  } catch {
+    $('stats').textContent = '数据未更新';
+    $('status').className = 'warn';
+    $('status').textContent = saved ? '已保存，刷新失败，请重试刷新' :
+      change ? '未能确认保存结果，请刷新核对' : '读取失败，请重试刷新';
+  } finally {
+    $('actions').disabled = $('refresh').disabled = false;
+  }
+}
+$('all').onclick = () => filter(null);
+$('nonzero').onchange = () => filter(null);
+$('pending').onchange = renderQueue;
+$('refresh').onclick = () => refresh();
+for (const b of $('actions').querySelectorAll('button')) {
+  b.onclick = () => refresh({id:current.id,verdict:b.value});
+}
+refresh();
+</script>
+</body>
+</html>
