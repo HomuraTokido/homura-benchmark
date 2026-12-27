@@ -28,7 +28,8 @@ def parser():
     run.add_argument("--send", action="store_true", required=True, help="确认发给配置的接口，可能产生费用")
     run.add_argument("--limit", type=int, help="最多处理多少条")
     run.add_argument("--retry-unsure", action="store_true", help="包括裁判上次无法确定的候选")
-    serve = actions.add_parser("serve", help="在本机查看排行榜和更正明细", allow_abbrev=False)
+    serve = actions.add_parser("serve", help="在本机查看排行榜", allow_abbrev=False)
+    serve.add_argument("--review", action="store_true", help="额外加载私人对话与手动更正功能")
     serve.add_argument("--open", action="store_true", help="打开默认浏览器")
     return root
 
@@ -55,13 +56,15 @@ def sources(args):
 def display(board, as_json=False):
     data = board.data()
     if as_json:
-        print(json.dumps({"rows": data["rows"], "unknown": data["unknown"]}, ensure_ascii=False, indent=2))
+        print(json.dumps({key: data[key] for key in ("rows", "agi_minimum", "totals", "unknown")},
+                         ensure_ascii=False, indent=2))
         return
-    print("名次\t模型\t有效回答\t挨骂\t每千次\t待确认\t末次使用")
+    print(f"挨过骂就上榜。零挨骂须满 {data['agi_minimum']:,} 次有效回答。共 {len(data['rows'])} 个上榜")
+    print("名次\t模型\t有效回答\t挨骂\t每千次\t存疑\t末次使用")
     for row in data["rows"]:
         award = ""
-        if row["rank"] and not row["hits"]:
-            award = "AGI 待确认" if row["pending"] else "AGI"
+        if not row["hits"]:
+            award = "AGI" if row["agi"] else "存疑"
         print("{rank}\t{model}\t{answers}\t{hits}\t{rate:.2f}\t{pending}\t{last}".format(**row), award)
     print(f"共 {len(data['cases'])} 条候选，{data['unknown']} 条未归因，{sum(1 for _ in board.queue())} 条尚未判定")
 
@@ -81,9 +84,9 @@ def main(argv):
             print(f"已处理 {changed} 个文件，跳过 {total-changed} 个未变化的文件。")
         board = Board(db)
         if args.action == "serve":
-            srv, url = make_server(board)
+            srv, url = make_server(board, review=args.review)
             with srv:
-                print("本机复核页面（Ctrl+C 停止）", url, flush=True)
+                print("本机排行榜（Ctrl+C 停止）", url, flush=True)
                 if args.open:
                     webbrowser.open(url)
                 srv.serve_forever()
@@ -93,7 +96,7 @@ def main(argv):
                 settings = judge.config()
                 for i, (key, user, target) in enumerate(pending, 1):
                     try:
-                        verdict, reason = judge.decide(settings, user, target)
+                        verdict, reason = judge.decide(settings, user, target, board.nodes.get(user.parent))
                     except Exception as error:
                         code = getattr(error, "code", type(error).__name__)
                         raise ValueError(f"裁判请求或解析失败（{code}），第 {i} 条未计入，可重试") from None

@@ -22,7 +22,8 @@ button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:2px solid var(--green);outline-offset:2px}
 label,summary{cursor:pointer}
 input{accent-color:var(--green);vertical-align:-1px}
-.scroll{max-height:42vh;overflow:auto}
+.scroll{overflow:auto}
+body.with-review .scroll{max-height:42vh}
 table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}
 th,td{padding:9px 14px;border-bottom:1px solid var(--line)}
 th{position:sticky;top:0;background:var(--ink);color:white;font-weight:500}
@@ -31,7 +32,7 @@ td:first-child{font:italic 17px Georgia,serif;color:var(--muted)}
 th:nth-child(2),td:nth-child(2),th:last-child,td:last-child{text-align:left}
 td:nth-child(2){width:32%;white-space:normal;overflow-wrap:anywhere;min-width:160px}
 td:nth-child(5){font-weight:700;background:linear-gradient(90deg,#e8d0bd var(--bar,0%),#183f3809 0);font-size:16px}
-tr{cursor:pointer}
+body.with-review tbody tr{cursor:pointer}
 tbody tr:hover,.entry:hover{background:white}
 tbody tr.selected,.entry.selected{background:var(--tint);box-shadow:inset 3px 0 var(--green)}
 .model,.entry{padding:0;border:0;border-radius:0;text-align:left;font-weight:600;overflow-wrap:anywhere}
@@ -74,16 +75,17 @@ button[aria-current=true]{border-color:var(--green);background:var(--tint);color
   </header>
   <div class="bar">
     <div class="tools"><h2>傻逼率排行</h2><small>每千次有效回答挨骂几次，越少越好</small><label><input type="checkbox" id="nonzero"> 只看挨过骂的模型</label></div>
-    <small>零挨骂即达成 AGI。也可能是期望太低，或者用一次就弃了。</small>
+    <small id="threshold"></small>
   </div>
   <div class="scroll">
     <table aria-label="傻逼率排行">
-      <thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂数</th><th aria-sort="ascending">每千次 ↑</th><th>待确认</th><th>末次使用</th><th>成就</th></tr></thead>
+      <thead><tr><th>名次</th><th>模型</th><th>有效回答</th><th>挨骂数</th><th aria-sort="ascending">每千次 ↑</th><th>存疑</th><th>末次使用</th><th>成就</th></tr></thead>
       <tbody id="ranks"></tbody>
     </table>
     <div id="emptyRanks" class="empty" hidden>没有符合条件的模型</div>
   </div>
-  <small>按记录中的模型标识合并。滚动别名可能覆盖多个版本，日期仅反映已导入的记录。</small>
+  <p><small>看大差距就好。名次挨得近，可能只差一句骂。滚动别名可能覆盖多个版本，日期仅反映已导入的记录。</small></p>
+  <section id="private" hidden>
   <div class="bar">
     <div class="tools"><h2>人工复核</h2><span id="scope"></span><small id="count"></small></div>
     <div class="tools">
@@ -109,6 +111,7 @@ button[aria-current=true]{border-color:var(--green);background:var(--tint);color
       </fieldset>
     </section>
   </div>
+  </section>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -133,18 +136,18 @@ function renderRanks() {
   $('emptyRanks').hidden = rows.length > 0;
   for (const r of rows) {
     const tr = node('tr','',model === r.model ? 'selected' : '');
-    const name = node('button', r.model, 'model');
-    name.setAttribute('aria-pressed', model === r.model);
+    const name = node(data.cases ? 'button' : 'strong', r.model, 'model');
+    if (data.cases) name.setAttribute('aria-pressed', model === r.model);
     const cell = node('td','');
     cell.append(name);
     const zero = r.rank !== null && r.hits === 0;
-    const award = zero ? (r.pending > 0 ? 'AGI 待确认' : '✦ 达成 AGI') : '—';
+    const award = r.agi ? '✦ 达成 AGI' : zero ? '存疑' : '—';
     const rate = r.rate > 0 && r.rate < 0.005 ? '<0.01' : r.rate.toFixed(2);
     if (max) tr.style.setProperty('--bar', 100*r.rate/max+'%');
     tr.append(node('td',r.rank ?? '—'),cell,node('td',r.answers.toLocaleString()),
       node('td',r.hits),node('td',rate),node('td',r.pending,r.pending ? 'warn' : ''),
       node('td',r.last.slice(0,10) || '—'),node('td',award,zero ? (r.pending ? 'warn' : 'good') : 'muted'));
-    tr.onclick = () => filter(r.model);
+    if (data.cases) tr.onclick = () => filter(r.model);
     $('ranks').append(tr);
   }
 }
@@ -153,7 +156,7 @@ function filter(value) {
   $('all').setAttribute('aria-pressed',model === null);
   $('scope').textContent = model ?? '';
   renderRanks();
-  renderQueue();
+  if (data.cases) renderQueue();
 }
 function verdict(c) {
   return (c.manual ? '人工 · ' : '') + labels[c.verdict];
@@ -263,8 +266,11 @@ async function refresh(change) {
       saved = true;
     }
     data = await json('data');
-    const sum = field => data.rows.reduce((total,row) => total+row[field],0).toLocaleString();
-    $('stats').textContent = sum('answers')+' 次回答　·　挨骂 '+sum('hits')+' 次　·　'+data.cases.length+' 条候选　·　'+data.unknown+' 条未归因';
+    $('private').hidden = !data.cases;
+    document.body.classList.toggle('with-review', Boolean(data.cases));
+    $('nonzero').parentElement.hidden = !data.rows.some(r => !r.hits);
+    $('threshold').textContent = '挨过骂就上榜。零挨骂须满 '+data.agi_minimum.toLocaleString()+' 次有效回答才上榜。';
+    $('stats').textContent = '全部记录　'+data.totals.answers.toLocaleString()+' 次回答　·　挨骂 '+data.totals.hits.toLocaleString()+' 次　·　'+data.rows.filter(r => r.agi).length+' 个 AGI';
     filter(data.rows.some(r => r.model === model) ? model : null);
     $('status').textContent = change ? (change.verdict === 'reset' ? '已撤销人工判定' : '已保存') : '';
   } catch {

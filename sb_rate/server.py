@@ -6,7 +6,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 
-def make_server(board):
+def make_server(board, *, review=False):
     prefix = "/" + secrets.token_urlsafe(24) + "/"
     page = Path(__file__).with_name("review.html").read_bytes()
 
@@ -38,15 +38,18 @@ def make_server(board):
                 if parts.path == prefix:
                     return self.respond(page)
                 if parts.path == prefix + "data":
-                    return self.respond(board.data())
-                if parts.path == prefix + "case":
+                    data = board.data()
+                    if not review:
+                        del data["cases"]
+                    return self.respond(data)
+                if review and parts.path == prefix + "case":
                     key = parse_qs(parts.query).get("id", [""])[0]
                     if key in board.cases:
                         return self.respond(board.detail(key))
             self.respond({}, 404)
 
         def do_POST(self):
-            if (self.path != prefix + "review" or not self.allowed()
+            if (not review or self.path != prefix + "review" or not self.allowed()
                     or self.headers.get_content_type() != "application/json"):
                 return self.respond({}, 403)
             try:

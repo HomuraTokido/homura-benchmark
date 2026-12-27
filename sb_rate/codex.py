@@ -2,6 +2,13 @@
 from .records import Node, lines, text_parts, unique
 
 
+def _prompts(turn, tail, prompts):
+    for i, (uid, text, stamp) in enumerate(prompts):
+        key = "codex:u:" + (uid or f"{turn}:{i}")
+        yield Node(key, tail, "user", text, at=stamp)
+        tail = key
+
+
 def parse(path):
     tail = turn = None
     session = None
@@ -48,10 +55,9 @@ def parse(path):
         elif k == "event_msg" and t in ("task_complete", "turn_complete", "turn_aborted"):
             interrupted = t == "turn_aborted"
             prompts = (users or legacy) if personal else []
-            for i, (uid, text, stamp) in enumerate(prompts):
-                key = "codex:u:" + (uid or f"{turn}:{i}")
-                yield Node(key, tail, "user", text, at=stamp)
-                tail = key
+            for node in _prompts(turn, tail, prompts):
+                yield node
+                tail = node.key
             text = "\n".join(final) or fallback or p.get("last_agent_message") or ""
             if not text and interrupted:
                 text = "\n".join(progress)
@@ -62,3 +68,6 @@ def parse(path):
             else:
                 yield Node(key, tail, "gap", "", at=at)
             tail, turn = key, None
+    # User feedback already exists while the next answer is still being written.
+    if turn and personal:
+        yield from _prompts(turn, tail, users or legacy)

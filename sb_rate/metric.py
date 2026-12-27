@@ -12,6 +12,7 @@ from .store import digest, graph
 
 UNKNOWN = "模型未知"
 UNASSIGNED = "未归因"
+AGI_MIN_ANSWERS = 1000
 # Match SB as a token (including next to Chinese), not the end of USB.
 SEP = r"[\s.。,，·_\-*~～/]{0,5}"
 WORDS = re.compile(
@@ -77,7 +78,7 @@ class Board:
         decided = {k for k, verdict, manual in self.db.execute("SELECT id,verdict,manual FROM judgments")
                    if manual or verdict and not (retry and verdict == "unsure")}
         for k, (n, target) in self.cases.items():
-            if target and k not in decided:
+            if k not in decided:
                 yield k, n, target
 
     def judge(self, key, verdict, reason, judge):
@@ -113,7 +114,7 @@ class Board:
             verdict = manual or raw or "unsure"
             if not target:
                 unknown += 1
-                reason = "没有可靠的上文，无法计入任何模型"
+                reason = "缺少对应回答，不计入任何模型。" + (reason or "")
             else:
                 states.setdefault(target.key, set()).add(verdict)
             cases.append(dict(id=k, text=user.text, model=model_name(target), at=user.at,
@@ -125,14 +126,19 @@ class Board:
             elif "unsure" in decisions:
                 pending[model] += 1
         rows = []
+        eligible = [m for m in totals
+                    if m != UNKNOWN and (hits[m] > 0 or totals[m] >= AGI_MIN_ANSWERS)]
+        eligible.sort(key=lambda m: (Fraction(hits[m], totals[m]), m))
         last_rate = rank = None
-        for i, model in enumerate(sorted(totals, key=lambda m: (
-                m == UNKNOWN, Fraction(hits[m], totals[m]), m)), 1):
+        for i, model in enumerate(eligible, 1):
             rate = Fraction(1000 * hits[model], totals[model])
             if rate != last_rate:
                 rank = i
             last_rate = rate
-            rows.append(dict(model=model, rank=None if model == UNKNOWN else rank,
+            rows.append(dict(model=model, rank=rank, agi=not hits[model] and not pending[model],
                              answers=totals[model], hits=hits[model], pending=pending[model],
                              rate=float(rate), last=latest[model]))
-        return dict(rows=rows, cases=sorted(cases, key=lambda c: c["at"], reverse=True), unknown=unknown)
+        return dict(rows=rows, agi_minimum=AGI_MIN_ANSWERS, unknown=unknown,
+                    totals=dict(answers=sum(totals.values()), hits=sum(hits.values()),
+                                pending=sum(pending.values())),
+                    cases=sorted(cases, key=lambda c: c["at"], reverse=True))

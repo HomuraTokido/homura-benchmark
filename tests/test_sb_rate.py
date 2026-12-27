@@ -8,7 +8,8 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 from sb_rate import judge
-from sb_rate.metric import Board, UNKNOWN, match
+from sb_rate.metric import Board, match
+from sb_rate.records import Node
 from sb_rate.store import ingest, open_db
 
 
@@ -31,6 +32,25 @@ class MetricTest(unittest.TestCase):
         path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
         ingest(self.db, [(name, path)])
         return Board(self.db)
+
+    def add_answers(self, board, model, start, stop):
+        for i in range(start, stop):
+            key = f"test:{model}:{i}"
+            board.nodes[key] = Node(key, None, "answer", "模拟回答", model)
+
+    def test_only_unscolded_models_need_1000_answers(self):
+        b = Board(self.db)
+        self.add_answers(b, "small", 0, 999)
+        self.add_answers(b, "unknown", 0, 1001)
+        self.assertEqual(b.data()["rows"], [])
+        self.add_answers(b, "eligible", 0, 1000)
+        rows = b.data()["rows"]
+        self.assertEqual([(r["model"], r["rank"], r["rate"]) for r in rows],
+                         [("eligible", 1, 0)])
+        self.assertTrue(rows[0]["agi"])
+        self.assertEqual(b.data()["totals"]["answers"], 3000)
+        self.add_answers(b, "small", 999, 1000)
+        self.assertEqual([r["rank"] for r in b.data()["rows"]], [1, 1])
 
     def chat(self):
         mapping = {
@@ -62,15 +82,20 @@ class MetricTest(unittest.TestCase):
         self.assertEqual(ingest(self.db, files), (0, 2))
         b = Board(self.db)
         self.assertFalse(list(b.queue()))
+        self.assertEqual([r["model"] for r in b.data()["rows"]], ["foo-v1"])
+        self.assertFalse(b.data()["rows"][0]["agi"])
+        self.assertEqual(b.data()["rows"][0]["rate"], 1000)
+        for model in ("foo-v1", "foo-v2"):
+            self.add_answers(b, model, 1, 1000)
         rows = {r["model"]: r for r in b.data()["rows"]}
         self.assertEqual(rows["foo-v1"]["hits"], 1)
-        self.assertEqual(rows["foo-v1"]["rate"], 1000)
+        self.assertEqual(rows["foo-v1"]["rate"], 1)
         self.assertEqual(rows["foo-v2"]["rank"], 1)
-        self.assertIsNone(rows[UNKNOWN]["rank"])
+        self.assertEqual(rows["foo-v1"]["rank"], 2)
         keys = [k for k, n, t in queue if t.model == "foo-v1"]
         for k in keys:
             b.review(k, "no")
-        self.assertEqual(sum(r["hits"] for r in Board(self.db).data()["rows"]), 0)
+        self.assertEqual(Board(self.db).data()["totals"]["hits"], 0)
         b.review(keys[0], "unsure")
         self.assertEqual(sum(r["pending"] for r in b.data()["rows"]), 1)
         b.review(keys[0], "reset")
@@ -89,9 +114,28 @@ class MetricTest(unittest.TestCase):
                       "phase": "commentary", "content": [{"type": "output_text", "text": "已经改掉原文件"}]}},
                      event("turn_aborted", turn_id=turn)]
         b = self.log("codex", rows)
-        self.assertEqual(b.data()["rows"][0]["answers"], 1)
+        self.assertEqual(b.data()["totals"]["answers"], 1)
         self.assertTrue(b.nodes["codex:a:a"].partial)
         self.assertEqual(b.nodes["codex:a:b"].kind, "gap")
+
+    def test_feedback_visible_before_next_codex_answer(self):
+        def event(t, **p):
+            return {"type": "event_msg", "payload": dict(type=t, **p)}
+        rows = [{"type": "session_meta", "payload": {"source": "vscode", "id": "s"}},
+                event("task_started", turn_id="a"), event("user_message", message="问题"),
+                {"type":"turn_context", "payload":{"model":"m"}},
+                event("task_complete", turn_id="a", last_agent_message="一次就评第一"),
+                event("task_started", turn_id="b"), event("user_message", message="你是傻逼吗"),
+                event("user_message", message="我在骂你傻逼")]
+        b = self.log("codex", rows)
+        self.assertEqual(len(list(b.queue())), 2)
+        for k, _, target in b.queue():
+            self.assertEqual(target.key, "codex:a:a")
+            b.judge(k, "yes", "示例", "test")
+        self.assertEqual(b.data()["totals"], {"answers": 1, "hits": 1, "pending": 0})
+        b = self.log("codex", rows + [event("task_complete", turn_id="b", last_agent_message="收到")])
+        self.assertEqual(list(b.queue()), [])
+        self.assertEqual(b.data()["totals"]["hits"], 1)
 
     def test_no_guess_across_broken_branches_or_reused_ids(self):
         files = []
@@ -108,8 +152,14 @@ class MetricTest(unittest.TestCase):
         ingest(self.db, files)
         b = Board(self.db)
         self.assertEqual(b.data()["unknown"], 2)
+        # The LLM can still classify an insult without assigning it to a model.
+        self.assertEqual(len(list(b.queue())), 2)
+        for key, _, target in b.queue():
+            self.assertIsNone(target)
+            b.judge(key, "yes", "对象未能归属到具体回答", "test")
         self.assertFalse(list(b.queue()))
-        self.assertEqual(sum(r["answers"] for r in b.data()["rows"]), 2)
+        self.assertEqual(b.data()["totals"]["hits"], 0)
+        self.assertEqual(b.data()["totals"]["answers"], 2)
 
     def test_failed_update_keeps_previous_snapshot_and_corrections(self):
         path = self.root / "conversations.json"
@@ -138,8 +188,8 @@ class MetricTest(unittest.TestCase):
             msg("j", "a", "user", "傻 逼"),
             dict(msg("s", "a", "user", "傻逼"), isSidechain=True)])
         self.assertEqual([(n.text, a.text) for _, n, a in b.queue()], [("傻B", "结果"), ("傻 逼", "结果")])
-        self.assertEqual(b.data()["rows"][0]["pending"], 1)
-        self.assertEqual(b.data()["rows"][0]["answers"], 1)
+        self.assertEqual(b.data()["totals"]["pending"], 1)
+        self.assertEqual(b.data()["totals"]["answers"], 1)
 
     def test_dsr_merge_by_model_and_interruption(self):
         rows = [{"type": "session", "id": "s", "delegationDepth": 0}]
@@ -155,7 +205,8 @@ class MetricTest(unittest.TestCase):
         path.write_text(self.chat(), encoding="utf-8")
         ingest(self.db, [("chatgpt", path)])
         b = Board(self.db)
-        self.assertEqual(next(r["answers"] for r in b.data()["rows"] if r["model"] == "foo-v1"), 3)
+        self.add_answers(b, "foo-v1", 3, 1000)
+        self.assertEqual(next(r["answers"] for r in b.data()["rows"] if r["model"] == "foo-v1"), 1000)
         self.assertTrue(b.nodes["dsr:a:1"].partial)
 
     def test_regex_and_minimal_judge_request(self):
