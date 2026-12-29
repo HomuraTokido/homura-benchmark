@@ -10,7 +10,18 @@ from pathlib import Path
 from sb_rate import judge
 from sb_rate.metric import Board, match
 from sb_rate.records import Node
-from sb_rate.store import ingest, open_db
+from sb_rate.store import ingest, inputs, open_db
+
+
+def compressed(data):
+    try:
+        from compression import zstd
+    except ImportError:
+        try:
+            import zstandard as zstd
+        except ImportError:
+            raise unittest.SkipTest("requires Python 3.14+ or zstandard")
+    return zstd.compress(data)
 
 
 def gpt(key, parent, role, text, model=None, **extra):
@@ -117,6 +128,45 @@ class MetricTest(unittest.TestCase):
         self.assertEqual(b.data()["totals"]["answers"], 1)
         self.assertTrue(b.nodes["codex:a:a"].partial)
         self.assertEqual(b.nodes["codex:a:b"].kind, "gap")
+
+    def test_codex_archive_matches_incremental_import_and_preserves_reviews(self):
+        def event(kind, **fields):
+            return {"type": "event_msg", "payload": dict(type=kind, **fields)}
+
+        rows = [{"type": "session_meta", "payload": {"source": "cli", "id": "s"}},
+                event("task_started", turn_id="a"), event("user_message", message="问题"),
+                {"type": "turn_context", "payload": {"model": "m"}},
+                event("task_complete", turn_id="a", last_agent_message="回答"),
+                event("task_started", turn_id="b"), event("user_message", message="SB")]
+        plain = self.root / "archived_sessions" / "rollout-s.jsonl"
+        plain.parent.mkdir()
+        archive = plain.with_suffix(".jsonl.zst")
+        data = b"".join(json.dumps(row).encode() + b"\n" for row in rows)
+        plain.write_bytes(data)
+        ingest(self.db, inputs("codex", self.root))
+        before = Board(self.db)
+        key, _, _ = next(before.queue())
+        before.review(key, "no")
+
+        archive.write_bytes(compressed(data))
+        plain.unlink()
+        self.assertEqual(ingest(self.db, inputs("codex", self.root)), (1, 1))
+        self.assertEqual(ingest(self.db, inputs("codex", archive)), (0, 1))
+        self.assertEqual(Board(self.db).data(), before.data())
+        self.assertEqual(self.db.execute("SELECT count(*) FROM files").fetchone()[0], 1)
+        fresh = open_db(self.root / "fresh.sqlite", create=True)
+        self.addCleanup(fresh.close)
+        ingest(fresh, inputs("codex", self.root))
+        self.assertEqual(Board(fresh).nodes, before.nodes)
+
+        # The uncompressed copy wins even if the archive is picked first.
+        archive.write_bytes(archive.read_bytes()[:-1])
+        plain.write_bytes(data)
+        self.assertEqual(ingest(self.db, [("codex", archive), ("codex", plain)]), (1, 1))
+        plain.unlink()
+        with self.assertRaises(ValueError):
+            ingest(self.db, inputs("codex", self.root))
+        self.assertEqual(Board(self.db).data(), before.data())
 
     def test_feedback_visible_before_next_codex_answer(self):
         def event(t, **p):

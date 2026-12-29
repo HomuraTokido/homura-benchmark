@@ -1,6 +1,7 @@
 """Adapters expose the visible conversation tree, never raw tool traffic."""
 from __future__ import annotations
 
+import io
 import json
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -18,25 +19,35 @@ class Node:
     partial: bool = False
 
 
+def _zstd_lines(source):
+    try:
+        from compression import zstd
+    except ImportError:
+        import zstandard
+
+        # The third-party binary reader lacks readline and can return early
+        # on truncated frames. Codex stores the original length in the header.
+        expected = zstandard.frame_content_size(source.peek(18))
+        with io.BufferedReader(zstandard.open(source, "rb")) as stream:
+            yield from stream
+            if stream.tell() < expected:
+                raise ValueError("压缩记录不完整")
+    else:
+        with zstd.open(source, "rb") as stream:
+            yield from stream
+
+
 def lines(path: Path):
-    opener = open
-    if path.suffix.lower() == ".zstd":
-        try:
-            from compression import zstd
-        except ImportError:
-            try:
-                import zstandard as zstd
-            except ImportError:
-                raise ValueError("读取 DSR .zstd 请使用 Python 3.14+ 或安装 zstandard") from None
-        opener = zstd.open
-    with opener(path, "rb") as stream:
-        for number, raw in enumerate(stream, 1):
+    compressed = path.suffix.lower() in (".zst", ".zstd")
+    with path.open("rb") as source:
+        rows = _zstd_lines(source) if compressed else source
+        for number, raw in enumerate(rows, 1):
             if not raw.strip():
                 continue
             try:
                 yield json.loads(raw)
             except (ValueError, UnicodeError):
-                if not raw.endswith(b"\n") and not stream.read(1):
+                if not compressed and not raw.endswith(b"\n"):
                     # A live writer can still be appending this record.
                     return
                 raise ValueError(f"第 {number} 行 JSON 不完整") from None

@@ -49,7 +49,7 @@ def inputs(source, path):
         return
     if not path.is_dir():
         raise ValueError(f"未找到 {source} 输入目录")
-    patterns = {"codex": ("rollout*.jsonl",), "claude": ("*.jsonl",),
+    patterns = {"codex": ("rollout*.jsonl", "rollout*.jsonl.zst"), "claude": ("*.jsonl",),
                 "chatgpt": ("conversations*.json",), "dsr": ("*.jsonl.zstd", "*.jsonl")}
     for pattern in patterns[source]:
         for p in sorted(path.rglob(pattern)):
@@ -60,13 +60,25 @@ def inputs(source, path):
 
 
 def ingest(db, files):
+    # A Codex archive replaces the same snapshot. Prefer the live file when
+    # both were selected, including through overlapping CLI arguments.
+    snapshots = {}
+    for source, path in files:
+        logical = path
+        if source == "codex" and path.name.endswith(".jsonl.zst"):
+            logical = path.with_suffix("")
+        if logical == path or (source, logical) not in snapshots:
+            snapshots[source, logical] = path
+
     changed = total = 0
     with db:
-        for source, path in files:
+        for (source, logical), path in snapshots.items():
             total += 1
             stat = path.stat()
-            token = digest(source, str(path))
+            token = digest(source, str(logical))
             stamp = f"{FORMAT}:{stat.st_size}:{stat.st_mtime_ns}"
+            if logical != path:
+                stamp += ":zst"
             if db.execute("SELECT stamp FROM files WHERE id=?", (token,)).fetchone() == (stamp,):
                 continue
             db.execute("DELETE FROM nodes WHERE file=?", (token,))
@@ -80,7 +92,10 @@ def ingest(db, files):
                         seen[node.key] = node
             except Exception as exc:
                 # A raw JSON parser error may include private text.
-                raise ValueError(f"{source} 输入 #{total} 读取失败（{type(exc).__name__}），本批未写入") from None
+                reason = type(exc).__name__
+                if isinstance(exc, ImportError) and exc.name == "zstandard":
+                    reason = "读取压缩记录需要 Python 3.14+ 或安装 zstandard"
+                raise ValueError(f"{source} 输入 #{total} 读取失败（{reason}），本批未写入") from None
             db.execute("INSERT OR REPLACE INTO files VALUES(?,?)", (token, stamp))
             changed += 1
         if not total:

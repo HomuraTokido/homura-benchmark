@@ -4,7 +4,7 @@
 
 ## 先看本地榜
 
-Python 3.14 可直接读取全部格式。Python 3.10–3.13 读取 DSR 压缩记录时需要 `zstandard`。
+Python 3.14 可直接读取全部格式。Python 3.10–3.13 读取 Codex 或 DSR 压缩记录前，请运行 `python -m pip install zstandard`。
 
 ```powershell
 python -m sb_rate import --local
@@ -19,10 +19,12 @@ python -m sb_rate serve --open
 
 重复执行同一导入命令即可。未变化的文件直接跳过，变化的文件重新解析。保留其他来源已导入的历史。导入新数据后重开榜单服务。
 
+Codex 的 `rollout*.jsonl` 和同名 `.jsonl.zst` 共用一份导入记录。两者同时存在时优先读取未压缩文件。已有数据库重新导入即可补齐此前漏读的压缩记录，无需删除数据库或手动解压。
+
 | 参数 | 可读数据 |
 |---|---|
 | `--local` | 扫描下列三个本机来源的默认目录 |
-| `--codex` | `~/.codex/sessions`、`~/.codex/archived_sessions` 的 rollout JSONL |
+| `--codex` | `~/.codex/sessions`、`~/.codex/archived_sessions` 的 `rollout*.jsonl` 和 `rollout*.jsonl.zst` |
 | `--claude` | Claude Code 的 `~/.claude/projects` 主会话 JSONL |
 | `--dsr` | DSR 的 `~/.dsr/sessions` v4 JSONL 或 JSONL.zstd |
 | `--chatgpt` | ChatGPT 导出 ZIP、单个会话 JSON、conversations.json 或编号分片所在目录 |
